@@ -7,7 +7,6 @@
   "nav.homeLabel": "Star Thrown 홈",
   "nav.logoAlt": "Star Thrown",
   "nav.menuLabel": "메뉴",
-  "menu.beta": "베타",
   "menu.guides": "가이드",
   "menu.support": "고객 지원",
 
@@ -71,7 +70,6 @@
   "footer.creditHtml": "제작: {studio}",
   "footer.privacy": "개인정보 처리방침",
   "footer.terms": "이용약관",
-  "footer.beta": "베타",
   "footer.discord": "Discord",
   "footer.press": "보도 문의: {email}",
 

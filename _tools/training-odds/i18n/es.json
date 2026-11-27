@@ -7,7 +7,6 @@
   "nav.homeLabel": "Inicio de Star Thrown",
   "nav.logoAlt": "Star Thrown",
   "nav.menuLabel": "Menú",
-  "menu.beta": "Beta",
   "menu.guides": "Guías",
   "menu.support": "Soporte",
 
@@ -71,7 +70,6 @@
   "footer.creditHtml": "Por {studio}",
   "footer.privacy": "Política de Privacidad",
   "footer.terms": "Términos de Uso",
-  "footer.beta": "Beta",
   "footer.discord": "Discord",
   "footer.press": "Prensa: {email}",
 
