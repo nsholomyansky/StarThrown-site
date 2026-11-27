@@ -378,6 +378,47 @@
       color: var(--text);
     }
 
+    /* ── Forgot-password link and its note ──────────────────────── */
+    .forgot-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .forgot-link:hover {
+      color: var(--text);
+    }
+
+    .forgot-link:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+
+    .inline-note {
+      display: none;
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-top: 0.5rem;
+      padding: 0.55rem 0.8rem;
+      background: rgba(79, 143, 255, 0.08);
+      border: 1px solid rgba(79, 143, 255, 0.25);
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+
+    .inline-note.visible {
+      display: block;
+    }
+
     /* ── Success card ───────────────────────────────────────────── */
     .success-card {
       width: 100%;
@@ -620,12 +661,16 @@
               placeholder="Your password"
               autocomplete="current-password"
             />
+            <button id="btn-forgot" class="forgot-link" type="button">Forgot your password?</button>
           </div>
 
         </div>
 
         <!-- Inline error: shown on auth failure, cleared on next attempt -->
         <div id="error-auth" class="inline-error" role="alert"></div>
+
+        <!-- Forgot-password note: the same words whether or not an account exists -->
+        <div id="note-reset" class="inline-note" role="status"></div>
 
         <!-- Sign In button -->
         <button id="btn-sign-in" class="btn-primary" type="button">
@@ -796,7 +841,7 @@
   <!-- ── Firebase Web SDK v9+ modular (ESM) ────────────────────── -->
   <script type="module">
     import { initializeApp }                        from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-    import { initializeAuth, inMemoryPersistence, signInWithEmailAndPassword, signOut, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import { initializeAuth, inMemoryPersistence, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
     import { getFunctions, httpsCallable }          from "https://www.gstatic.com/firebasejs/11.0.0/firebase-functions.js";
 
     // ── Environments ──────────────────────────────────────────────
@@ -855,6 +900,8 @@
     const btnCancel        = document.getElementById('btn-cancel');
 
     const errorAuth       = document.getElementById('error-auth');
+    const noteReset       = document.getElementById('note-reset');
+    const btnForgot       = document.getElementById('btn-forgot');
     const errorConfirm    = document.getElementById('error-confirm');
     const envChoice       = document.getElementById('env-choice');
     const envList         = document.getElementById('env-list');
@@ -1010,6 +1057,8 @@
           return 'This account has been disabled. Contact support@starthrown.com.';
         case 'auth/network-request-failed':
           return 'Couldn’t reach our servers. Try again.';
+        case 'auth/invalid-email':
+          return 'That email address isn’t valid.';
         default:
           return 'Email or password incorrect.';
       }
@@ -1042,6 +1091,7 @@
 
     btnSignIn.addEventListener('click', async () => {
       clearError(errorAuth);
+      clearError(noteReset);
 
       const email    = inputEmail.value.trim();
       const password = inputPassword.value;
@@ -1064,6 +1114,36 @@
         return;
       }
       showConfirm();
+    });
+
+    // ── Forgot password: ask every environment for a reset link ─────
+    // Firebase mails only where an account exists, and the page shows the same
+    // note either way, so it never reveals whether an account exists. No
+    // actionCodeSettings: the reset finishes on Firebase's page in the browser.
+    btnForgot.addEventListener('click', async () => {
+      clearError(errorAuth);
+      clearError(noteReset);
+
+      const email = inputEmail.value.trim();
+      if (!email) {
+        showError(errorAuth, 'Enter your email first.');
+        inputEmail.focus();
+        return;
+      }
+
+      btnForgot.disabled = true;
+      const results = await Promise.allSettled(
+        envs.map((e) => sendPasswordResetEmail(e.auth, email)));
+      btnForgot.disabled = false;
+
+      const codes = results.map((r) => (r.reason && r.reason.code) || '');
+      const shown = ['auth/invalid-email', 'auth/too-many-requests', 'auth/network-request-failed']
+        .find((c) => codes.includes(c));
+      if (shown) {
+        showError(errorAuth, authErrorMessage(shown));
+        return;
+      }
+      showError(noteReset, 'If an account uses this email, we’ve sent it a link to reset your password. Reset it, then come back here and sign in.');
     });
 
     // Allow Enter key on password field to trigger sign-in
