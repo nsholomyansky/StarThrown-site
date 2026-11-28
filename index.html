@@ -845,22 +845,116 @@
     .gold-btn:hover { opacity: 0.9; box-shadow: 0 0 16px rgba(240, 192, 96, 0.45); }
     .ig-btn:focus-visible, .gold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* ── Real game screens: her approved Ad 7 cards, footer strip cropped ── */
+    /* ── Real game screens: the "How it plays" card, a real screen on tilted glass, current sprites ── */
     .screens {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: "build lead" "smart lead" "plan plan";
       gap: 1rem;
       width: 100%;
       margin: 0 0 2.25rem;
+      text-align: left;
     }
-    .screen-card {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 14px;
+    .s-build { grid-area: build; } .s-lead { grid-area: lead; } .s-smart { grid-area: smart; } .s-plan { grid-area: plan; }
+    .scard {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, rgba(255,255,255,0.035) 0%, rgba(79,143,255,0.05) 100%);
       border: 1px solid rgba(79, 143, 255, 0.16);
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+      border-radius: 14px;
+      padding: 0 0 1.2rem;
+      overflow: hidden;
     }
+    .scard h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0.9rem 1.1rem 0.45rem;
+    }
+    .scard p { font-size: 0.8rem; font-weight: 300; line-height: 1.6; margin: 0 1.1rem; }
+    .scard-art {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(79, 143, 255, 0.12);
+      background:
+        radial-gradient(circle at 75% 45%, rgba(240,192,96,0.12) 0%, transparent 45%),
+        radial-gradient(circle at 25% 60%, rgba(79,143,255,0.18) 0%, transparent 50%),
+        radial-gradient(1px 1px at 12% 20%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 62% 15%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 88% 70%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 30% 35%, rgba(255,255,255,0.6), transparent),
+        #070c18;
+      perspective: 1000px;
+    }
+    .glass {
+      position: relative;
+      z-index: 2;
+      width: 88%;
+      margin: 0 auto;
+      padding: 5px;
+      background: rgba(12, 22, 44, 0.55);
+      border: 1px solid rgba(150, 200, 255, 0.45);
+      border-radius: 10px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 14px 40px rgba(0,0,0,0.6), 0 0 26px rgba(79,143,255,0.25);
+      transform: rotateY(-5deg) rotateX(2deg);
+    }
+    .shot { position: relative; }
+    .shot img { display: block; width: 100%; height: auto; border-radius: 6px; }
+    .hl {
+      position: absolute;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(240,192,96,0.7), inset 0 0 10px rgba(240,192,96,0.25);
+      pointer-events: none;
+    }
+    .sp { position: absolute; height: auto; }
+
+    /* Outbuild: a fleet flies out under the Ships screen */
+    .s-build .scard-art { padding-bottom: 4.6rem; }
+    .fleet-row { position: absolute; left: 0; right: 0; bottom: 0; height: 5.6rem; z-index: 1; }
+    .fleet-row .sp { filter: drop-shadow(0 0 10px rgba(79,143,255,0.6)); }
+    .fl1 { width: 92px; left: 6%; bottom: 6px; }
+    .fl2 { width: 76px; left: 30%; bottom: 22px; }
+    .fl3 { width: 62px; left: 50%; bottom: 36px; }
+
+    /* Outlead: the captain is the subject; a warm light behind the portrait */
+    .s-lead .scard-art { background: radial-gradient(circle at 50% 78%, rgba(240,192,96,0.22) 0%, transparent 42%), #070c18; }
+    .hl-captain { left: 32%; top: 68.8%; width: 36%; height: 24.6%; }
+
+    /* Outsmart: two research trees on two panels */
+    .s-smart .g-main { width: 80%; margin: 0 4% 0 auto; transform: rotateY(-7deg) rotateX(2deg); }
+    .s-smart .g-second { width: 64%; margin: 0.5rem auto 0 5%; transform: rotateY(7deg) rotateX(2deg); z-index: 3; }
+    .hl-tree1 { left: 0.5%; top: 32%; width: 72%; height: 12%; }
+    .hl-tree2 { left: 0.5%; top: 0.5%; width: 44%; height: 13%; }
+
+    /* Outplan: the calculator beside the target Stardom */
+    .s-plan .scard-art { flex-direction: row; align-items: center; justify-content: center; gap: 2.5rem; padding: 1.4rem 1rem; }
+    .s-plan .glass { width: 420px; max-width: 60%; margin: 0; transform: rotateY(5deg) rotateX(2deg); }
+    .target { position: relative; flex: none; width: 210px; height: 210px; order: 2; }
+    .target .sp { width: 170px; left: 20px; top: 20px; filter: drop-shadow(0 0 22px rgba(255,59,59,0.5)); }
+    .target .reticle {
+      position: absolute; inset: 0;
+      --c: rgba(255,90,90,0.9);
+      background:
+        linear-gradient(var(--c), var(--c)) top left / 22px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) top left / 2px 22px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 22px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 2px 22px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 22px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 2px 22px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 22px 2px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 2px 22px no-repeat;
+      filter: drop-shadow(0 0 4px rgba(255,90,90,0.8));
+    }
+    .hl-outcome { left: 3%; top: 1.6%; width: 94%; height: 23%; }
 
     /* ── Founder card ───────────────────────────────────────────── */
     .founder {
@@ -931,7 +1025,14 @@
       .story { grid-template-columns: 1fr; padding: 1.25rem 1rem; gap: 1rem; text-align: center; }
       .story-art { max-width: 140px; margin: 0 auto; }
       .story-steps { text-align: left; }
-      .screens { grid-template-columns: 1fr; }
+      .screens { grid-template-columns: 1fr; grid-template-areas: "build" "lead" "smart" "plan"; }
+      .glass { width: 92%; transform: rotateY(-4deg) rotateX(1.5deg); }
+      .s-smart .g-main { width: 90%; margin: 0 3% 0 auto; }
+      .s-smart .g-second { width: 76%; margin: 0.5rem auto 0 4%; }
+      .s-plan .scard-art { flex-direction: column; gap: 0; padding: 0.6rem 0 1.1rem; }
+      .s-plan .glass { width: 92%; max-width: none; margin: -2.2rem auto 0; transform: rotateY(-4deg) rotateX(1.5deg); }
+      .target { order: 0; width: 128px; height: 128px; align-self: flex-end; margin-right: 6%; }
+      .target .sp { width: 104px; left: 12px; top: 12px; }
       .founder { flex-direction: column; text-align: center; padding: 1.25rem 1rem; gap: 1rem; }
     }
 
@@ -1082,10 +1183,58 @@
       </section>
 
       <section class="screens" aria-label="Real game screens">
-        <img class="screen-card" src="img/screens/outbuild.webp" width="860" height="948" loading="lazy" alt="Outbuild. New ship classes. Your fleet, your mix. A tilted glass panel shows the game&rsquo;s Ships screen: the Shipyard stats and Build rows for the Archeon and Lycion. In front of it, the Technology screen&rsquo;s Ship Construction research, its five Assembly rows outlined in gold: Lycion and Archeon marked Completed; Nocteris, Hyperion and Aegeron with Start buttons. An armada of warships flies at the lower left, back-lit by a blue star." />
-        <img class="screen-card" src="img/screens/outlead.webp" width="860" height="948" loading="lazy" alt="Outlead. Who leads your fleet? A captain adds attack, dodge and firing speed. A glass panel at the left shows the game&rsquo;s Captains screen: Your Captains, Erix and Vekk, with their attack, speed and dodge columns outlined in gold, then Assign Points, Assign XP, Captain Training, and Erix&rsquo;s portrait with &ldquo;Congratulations! Captain Erix Unlocked!&rdquo; A large flagship and an escort fly at the right, lit by a warm sun." />
-        <img class="screen-card" src="img/screens/outsmart.webp" width="860" height="948" loading="lazy" alt="Outsmart. Four research trees: resources, ships, upgrades and intel. Mix them however you like. Two glass panels show the game&rsquo;s Technology screen. At the right, Resource Management is open, from Double Asteroid Capture to Resource Refinement Level 1. At the left, Intelligence is open, from Asteroid Details to Technology Details Scan. Each open tree&rsquo;s bar is outlined in gold. A glinting asteroid belt crosses the card between the panels, lit by a bright star." />
-        <img class="screen-card" src="img/screens/outplan.webp" width="860" height="948" loading="lazy" alt="Outplan. See the projected result before you attack. A glass panel shows the game&rsquo;s Battle Calculator: Projected Outcome, outlined in gold, for Mira Harbor and Wayfarer, then Detailed Outcome, Battle Participants with &ldquo;Scan applied&rdquo;, and the Update, Add, Save, Refresh and Close buttons. Behind it are a rival&rsquo;s ring-shaped station, three red warships, the moon and the edge of the Earth." />
+        <article class="scard s-build">
+          <div class="scard-art">
+            <div class="glass"><div class="shot">
+              <img src="img/screens/ships.webp" width="800" height="628" loading="lazy" alt="The game&rsquo;s Ships screen: the Shipyard table compares the Archeon and Lycion ship classes by attack, hull, speed and dodge, and the Build table shows what each costs in gold, power and minerals." />
+            </div></div>
+            <div class="fleet-row" aria-hidden="true">
+              <img class="sp fl1" src="img/fleet.webp" alt="" loading="lazy" />
+              <img class="sp fl2" src="img/fleet.webp" alt="" loading="lazy" />
+              <img class="sp fl3" src="img/fleet.webp" alt="" loading="lazy" />
+            </div>
+          </div>
+          <h2>Outbuild.</h2>
+          <p>New ship classes. Your fleet, your mix.</p>
+        </article>
+        <article class="scard s-lead">
+          <div class="scard-art">
+            <div class="glass"><div class="shot">
+              <img src="img/screens/captains.webp" width="800" height="1452" loading="lazy" alt="The game&rsquo;s Captains screen: two captains, Erix and Vekk, with their level and experience, controls to assign points and experience, Captain Training, and Erix&rsquo;s portrait with &ldquo;Congratulations! Captain Erix Unlocked!&rdquo;" />
+              <span class="hl hl-captain" aria-hidden="true"></span>
+            </div></div>
+          </div>
+          <h2>Outlead.</h2>
+          <p>Who leads your fleet? A captain adds attack, dodge and firing speed.</p>
+        </article>
+        <article class="scard s-smart">
+          <div class="scard-art">
+            <div class="glass g-main"><div class="shot">
+              <img src="img/screens/research.webp" width="800" height="553" loading="lazy" alt="The game&rsquo;s Technology screen with the Resource Management research tree open: Double Asteroid Capture, Asteroid Surveying and Resource Refinement, with Start buttons." />
+              <span class="hl hl-tree1" aria-hidden="true"></span>
+            </div></div>
+            <div class="glass g-second"><div class="shot">
+              <img src="img/screens/intel.webp" width="640" height="437" loading="lazy" alt="The Intelligence research tree open: Asteroid Details, Ship Estimate, Precise Ship Count, Fleet Composition and more scans to research." />
+              <span class="hl hl-tree2" aria-hidden="true"></span>
+            </div></div>
+          </div>
+          <h2>Outsmart.</h2>
+          <p>Four research trees. Mix them however you like.</p>
+        </article>
+        <article class="scard s-plan">
+          <div class="scard-art">
+            <div class="target" aria-hidden="true">
+              <img class="sp" src="img/stardom.webp" alt="" loading="lazy" />
+              <span class="reticle"></span>
+            </div>
+            <div class="glass"><div class="shot">
+              <img src="img/screens/calculator.webp" width="800" height="937" loading="lazy" alt="The game&rsquo;s Battle Calculator: the projected outcome of an attack on the Stardom Mira Harbor, with ships lost, value, points and asteroids for each side, the attacker Wayfarer marked Win, and the Update, Add, Save, Refresh and Close buttons." />
+              <span class="hl hl-outcome" aria-hidden="true"></span>
+            </div></div>
+          </div>
+          <h2>Outplan.</h2>
+          <p>See the projected result before you attack.</p>
+        </article>
       </section>
 
       <p class="eyebrow eyebrow-center">How it plays</p>
@@ -1178,8 +1327,6 @@
         <img class="founder-photo" src="img/founder.webp" width="340" height="340" alt="Stardust, who made Star Thrown" />
         <div class="founder-text">
           <h2 id="founder-heading" class="founder-heading">Made by one person.</h2>
-          <p class="founder-quote">I was laid off. So I built a game.</p>
-          <p class="founder-sign">&mdash; Stardust</p>
           <p class="founder-follow"><a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener">Follow along on Instagram: @StarThrownGame</a></p>
         </div>
       </section>
