@@ -1108,6 +1108,24 @@
     .closing-line { font-size: 0.8rem; margin-top: 0.9rem; }
     .closing-line a { color: var(--accent); text-underline-offset: 2px; }
     .closing-discord { color: var(--text-muted); margin-top: 0.5rem; }
+    /* Share is the card's ask (owner-approved mockup, Marketing 2026-11-28): share sheet on touch, copy link elsewhere */
+    .share-btn {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 30px; border: 0; border-radius: 10px; cursor: pointer;
+      font: 800 14px 'Orbitron', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #1a1005;
+      background: linear-gradient(180deg, #f7dc96 0%, #e3b873 45%, #b07a2a 100%);
+      box-shadow: 0 0 0 1px #ffe8aa inset, 0 0 16px rgba(227,184,115,0.5); transition: box-shadow 0.2s; }
+    .share-btn::after { content: ''; position: absolute; top: -20%; left: 8%; width: 22px; height: 140%; transform: rotate(22deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); pointer-events: none; }
+    .share-btn:hover { box-shadow: 0 0 0 1px #ffe8aa inset, 0 0 24px rgba(227,184,115,0.75); }
+    .share-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .share-btn svg { flex: none; }
+    .share-note { margin-top: 10px; font-size: 12px; font-weight: 500; color: #5df07a; }
+    .share-link { margin-top: 10px; width: min(100%, 18rem); padding: 0.45rem 0.6rem; border-radius: 6px; text-align: center;
+      border: 1px solid rgba(240,192,96,0.4); background: rgba(5,8,15,0.8); color: var(--white); font: 500 13px 'Space Grotesk', sans-serif; }
+    .share-note[hidden], .share-link[hidden] { display: none; }
+    .founder .closing-line { margin-top: 1rem; }
+    .founder .closing-discord { margin-top: 0.5rem; }
 
     /* ── Responsive ─────────────────────────────────────────────── */
     @media (max-width: 640px) {
@@ -1317,11 +1335,46 @@
       <section class="founder" aria-labelledby="founder-heading">
         <img class="founder-photo" src="img/founder.webp" width="340" height="340" alt="Stardust, who made Star Thrown" />
         <h2 id="founder-heading" class="founder-heading">Support a solo dev.</h2>
-        <p class="founder-line">Star Thrown&trade; is made by one person.</p>
-        <a href="#signup" class="gold-btn">Notify Me</a>
-        <p class="closing-line">Or follow <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener">@StarThrownGame</a> on Instagram</p>
+        <p class="founder-line">Star Thrown&trade; is made by one person, so every player who hears about it counts. Know someone who loves strategy games? Send them this.</p>
+        <button type="button" class="share-btn" id="share-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1005" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share Star Thrown</button>
+        <p class="share-note" id="share-note" role="status" hidden>&#10003; Link copied</p>
+        <input class="share-link" id="share-link" type="text" value="https://starthrown.com/" readonly aria-label="Link to Star Thrown" hidden />
+        <p class="closing-line">Not on the launch list yet? <a href="#signup" id="notify-up">Notify me &uarr;</a></p>
         <p class="closing-line closing-discord">Questions? Ask in our <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener">Discord</a>.</p>
       </section>
+      <script>
+        // Share card: the share sheet on touch devices; elsewhere copy the link ("Link copied"), or show it selected if copying fails
+        (function () {
+          var URL_ = 'https://starthrown.com/', btn = document.getElementById('share-btn');
+          var note = document.getElementById('share-note'), field = document.getElementById('share-link'), timer;
+          function copied() { field.hidden = true; note.hidden = false; clearTimeout(timer); timer = setTimeout(function () { note.hidden = true; }, 3500); }
+          function showField() {  // the async clipboard can be refused (e.g. in a frame): try the older copy on the selected link
+            note.hidden = true; field.hidden = false; field.focus(); field.select();
+            var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+            if (ok) copied();
+          }
+          function copy() {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(URL_).then(copied, showField);
+            else showField();
+          }
+          btn.addEventListener('click', function () {
+            var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+            if (touch && navigator.share) {
+              navigator.share({ url: URL_, title: 'Star Thrown', text: 'AI took Earth. Humans want it back.' })
+                .catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+            } else copy();
+          });
+          // Notify me: back up to the sign-up, cursor in the email field
+          document.getElementById('notify-up').addEventListener('click', function (e) {
+            var signup = document.getElementById('signup'), email = document.getElementById('EMAIL');
+            if (!signup) return;
+            e.preventDefault();
+            var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            signup.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+            if (email) email.focus({ preventScroll: true });
+          });
+        })();
+      </script>
 
       <p class="age-notice">Star Thrown is intended for players 18 years of age and older. In-game purchases (includes random items).</p>
 
