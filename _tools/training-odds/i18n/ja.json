@@ -7,7 +7,6 @@
   "nav.homeLabel": "Star Thrown ホーム",
   "nav.logoAlt": "Star Thrown",
   "nav.menuLabel": "メニュー",
-  "menu.beta": "ベータ",
   "menu.guides": "ガイド",
   "menu.support": "サポート",
 
@@ -71,7 +70,6 @@
   "footer.creditHtml": "制作：{studio}",
   "footer.privacy": "プライバシーポリシー",
   "footer.terms": "利用規約",
-  "footer.beta": "ベータ",
   "footer.discord": "Discord",
   "footer.press": "プレス連絡先：{email}",
 

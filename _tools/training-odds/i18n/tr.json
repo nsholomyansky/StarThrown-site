@@ -7,7 +7,6 @@
   "nav.homeLabel": "Star Thrown ana sayfa",
   "nav.logoAlt": "Star Thrown",
   "nav.menuLabel": "Menü",
-  "menu.beta": "Beta",
   "menu.guides": "Rehberler",
   "menu.support": "Destek",
 
@@ -71,7 +70,6 @@
   "footer.creditHtml": "{studio} tarafından",
   "footer.privacy": "Gizlilik Politikası",
   "footer.terms": "Kullanım Koşulları",
-  "footer.beta": "Beta",
   "footer.discord": "Discord",
   "footer.press": "Basın: {email}",
 

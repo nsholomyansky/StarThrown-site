@@ -735,7 +735,6 @@ ${alternates.join('\n')}
           <span></span><span></span><span></span>
         </button>
         <div class="menu-panel" id="menu-panel" hidden>
-          <a href="/beta">${esc(t['menu.beta'])}</a>
           <a href="/guides/">${esc(t['menu.guides'])}</a>
           <a href="/support">${esc(t['menu.support'])}</a>
         </div>
@@ -788,7 +787,6 @@ ${galaxies.map(g => renderGalaxy(g, t, f)).join('\n\n')}
     <nav class="footer-links" aria-label="${esc(t['footer.label'])}">
       <a href="/privacy" class="studio-link">${esc(t['footer.privacy'])}</a>
       <a href="/terms" class="studio-link">${esc(t['footer.terms'])}</a>
-      <a href="/beta" class="studio-link">${esc(t['footer.beta'])}</a>
       <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener" class="studio-link">${esc(t['footer.discord'])}</a>
       <a href="mailto:press@boundlessalchemy.io" class="studio-link">${fmt(esc(t['footer.press']), { email: 'press@boundlessalchemy.io' })}</a>
     </nav>
