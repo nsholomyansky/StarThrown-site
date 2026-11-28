@@ -1126,6 +1126,60 @@
     }
     @media (max-width: 480px) { .takeback { --edge: 16px; } }
 
+    /* ── How battles work (Marketing, owner-approved mockup 2026-11-28; replaces "How it plays"): three steps in a row
+       with gold arrows, then the Bigger targets panel. Under 900px the steps stack down a gold line. Pictures:
+       img/battles/, rendered from Marketing's build.py with the 1024 px Default sprites ── */
+    .battles { flex: none; width: min(1180px, calc(100vw - 48px)); margin: 0.5rem 0 2.75rem; text-align: center; }
+    .bt-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; text-align: left; }
+    .bt-step { position: relative; }
+    .bt-art { position: relative; border-radius: 12px; background: #070c18;
+      box-shadow: 0 0 0 1px rgba(240,192,96,0.45), 0 0 24px rgba(240,192,96,0.12), 0 12px 30px rgba(0,0,0,0.5); }
+    .bt-art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+    .bt-step + .bt-step .bt-art::before {  /* the gold arrow in the gap before steps 2 and 3 */
+      content: ''; position: absolute; left: -26px; top: 50%; width: 11px; height: 11px;
+      border-top: 3px solid var(--gold); border-right: 3px solid var(--gold);
+      transform: translateY(-50%) rotate(45deg); filter: drop-shadow(0 0 6px rgba(240,192,96,0.7)); }
+    .bt-title {
+      display: flex; align-items: center; gap: 10px; margin: 16px 0 8px;
+      font: 800 17px 'Orbitron', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--gold); white-space: nowrap; }
+    .battles p { font-size: 15px; font-weight: 300; line-height: 1.55; color: var(--text); }
+    .bt-rule {
+      display: grid; grid-template-columns: 40% 1fr; margin-top: 40px; text-align: left;
+      border-radius: 16px; border: 1px solid rgba(240,192,96,0.45); overflow: hidden;
+      background: linear-gradient(120deg, rgba(240,192,96,0.10), rgba(79,143,255,0.06) 60%, rgba(8,12,24,0.6));
+      box-shadow: 0 0 30px rgba(240,192,96,0.10); }
+    .bt-rule-art img { display: block; width: 100%; height: 100%; aspect-ratio: 46 / 25; object-fit: cover; }
+    .bt-rule-body { align-self: center; padding: 30px 40px; }
+    .bt-rule-body .bt-title { margin-top: 0; margin-bottom: 12px; font-size: 21px; }
+    .bt-rule-body p { font-size: 16.5px; }
+    @media (max-width: 1099px) {
+      .bt-rule-body { padding: 24px 28px; }
+      .bt-rule-body .bt-title { font-size: 17px; }
+      .bt-rule-body p { font-size: 15px; }
+    }
+    @media (max-width: 899px) {
+      .battles { width: min(560px, 100%); }
+      .bt-steps { display: block; }
+      .bt-step { display: flex; flex-direction: column; padding-left: 40px; margin-bottom: 24px; }
+      .bt-step > .tb-num { position: absolute; left: 0; top: 0; z-index: 1; width: 28px; height: 28px; font-size: 13px; }
+      .bt-step::after {  /* the gold line from each number down to the next */
+        content: ''; position: absolute; left: 13px; top: 28px; bottom: -24px; width: 2px;
+        background: linear-gradient(180deg, var(--gold), rgba(240,192,96,0.35)); }
+      .bt-step:last-child::after { bottom: 0; background: linear-gradient(180deg, rgba(240,192,96,0.35), transparent); }
+      .bt-step + .bt-step .bt-art::before { display: none; }
+      .bt-title { margin: 4px 0 10px; }
+      .bt-step .bt-title { order: -1; min-height: 28px; margin: 0 0 10px; }  /* title beside its number, above the picture */
+      .battles p { margin-top: 10px; }
+      .bt-rule { display: block; margin-top: 8px; }
+      .bt-rule-body { padding: 16px 18px 20px; }
+      .bt-rule-body .bt-title { font-size: min(14.5px, 3.75vw); margin-bottom: 8px; }
+      .bt-rule-body p { font-size: 15px; margin-top: 0; }
+    }
+    @media (min-width: 900px) { .bt-step > .tb-num { display: none; } }
+    @media (min-width: 900px) { .bt-title .tb-num { display: inline-flex; } }
+    @media (max-width: 899px) { .bt-title .tb-num { display: none; } }
+
     /* ── Founder card = the closing panel: photo, heading, line, then the two actions ── */
     .founder {
       display: flex;
@@ -1403,89 +1457,34 @@
         </article>
       </section>
 
-      <p class="eyebrow eyebrow-center">How it plays</p>
-
-      <section class="features" aria-label="How Star Thrown plays">
-        <div class="feature">
-          <div class="feature-art art-scan" aria-hidden="true">
-            <svg class="beam" viewBox="0 0 300 170" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="beamFill" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#7fd0ff" stop-opacity="0.55"/>
-                  <stop offset="1" stop-color="#7fd0ff" stop-opacity="0.06"/>
-                </linearGradient>
-              </defs>
-              <polygon points="70,113 222,34 222,142" fill="url(#beamFill)"/>
-            </svg>
-            <img class="a-fleet" src="img/fleet.webp" alt="" loading="lazy" />
-            <img class="a-target" src="img/stardom.webp" alt="" loading="lazy" />
-            <span class="reticle"></span>
-            <span class="scanline"></span>
+      <section class="battles" aria-labelledby="battles-heading">
+        <h2 id="battles-heading" class="tb-heading">How battles work</h2>
+        <ol class="bt-steps">
+          <li class="bt-step">
+            <span class="tb-num" aria-hidden="true">1</span>
+            <div class="bt-art"><img src="img/battles/1-scan.webp" alt="A fleet&rsquo;s scan cone locked on a rival Stardom, with a SCANNING tag" width="1080" height="720" loading="lazy" /></div>
+            <h3 class="bt-title"><span class="tb-num" aria-hidden="true">1</span>Scan.</h3>
+            <p>Scan a rival before you attack. Then scan again before your fleet lands to see who&rsquo;s defending, and make your final call.</p>
+          </li>
+          <li class="bt-step">
+            <span class="tb-num" aria-hidden="true">2</span>
+            <div class="bt-art"><img src="img/battles/2-calculate.webp" alt="The Battle Calculator&rsquo;s Projected Outcome and Detailed Outcome for an attack on Mira Harbor" width="1080" height="720" loading="lazy" /></div>
+            <h3 class="bt-title"><span class="tb-num" aria-hidden="true">2</span>Calculate.</h3>
+            <p>Open the Battle Calculator straight from a scan and your rival&rsquo;s fleet is filled in. See the projected result and your score change before you launch.</p>
+          </li>
+          <li class="bt-step">
+            <span class="tb-num" aria-hidden="true">3</span>
+            <div class="bt-art"><img src="img/battles/3-strike.webp" alt="A Stardom&rsquo;s ring rail firing on an attacking fleet" width="560" height="373" loading="lazy" /></div>
+            <h3 class="bt-title"><span class="tb-num" aria-hidden="true">3</span>Strike.</h3>
+            <p>Launch your fleet. You can recall it before it lands. After the battle, read the battle report.</p>
+          </li>
+        </ol>
+        <div class="bt-rule">
+          <div class="bt-rule-art"><img src="img/battles/bigger-targets.webp" alt="One small fleet heading for a Stardom many times its size" width="1380" height="750" loading="lazy" /></div>
+          <div class="bt-rule-body">
+            <h3 class="bt-title">Bigger targets score more.</h3>
+            <p>Beat a bigger player and you score more. Beat a much smaller one and you score far less. In Star Thrown, taking on someone your own size or punching up pays more than bullying.</p>
           </div>
-          <h2>Scan. Calculate. Strike.</h2>
-          <p>
-            Scan a rival, then run the Battle Calculator to see the projected result and your score
-            change before you launch. You can scan again to see if defense has been sent, and recall
-            your fleet before it lands. After the battle, read the battle report.
-          </p>
-        </div>
-        <div class="feature">
-          <div class="feature-art art-size" aria-hidden="true">
-            <svg class="vector" viewBox="0 0 540 170" preserveAspectRatio="none">
-              <defs>
-                <filter id="redGlow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
-                <linearGradient id="atk" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#ff3b3b" stop-opacity="0.15"/>
-                  <stop offset="1" stop-color="#ff3b3b" stop-opacity="1"/>
-                </linearGradient>
-              </defs>
-              <path d="M224 106 Q 296 70 364 82" fill="none" stroke="#ff2a2a" stroke-width="7" opacity="0.45" filter="url(#redGlow)"/>
-              <path d="M224 106 Q 296 70 364 82" fill="none" stroke="url(#atk)" stroke-width="2.5"/>
-              <path class="march" d="M224 106 Q 296 70 364 82" fill="none" stroke="#ffd0d0" stroke-width="1.2" stroke-dasharray="3 9"/>
-              <polygon points="372,83 358,74 361,83 357,91" fill="#ff4a4a"/>
-            </svg>
-            <img class="a-home" src="img/stardom.webp" alt="" loading="lazy" />
-            <span class="map-label you l-home"><b>Dauntless</b>Vanguard</span>
-            <img class="a-fleet" src="img/fleet.webp" alt="" loading="lazy" />
-            <span class="map-label you l-fleet"><b>Dauntless &middot; F1</b>Vanguard</span>
-            <img class="a-target" src="img/stardom.webp" alt="" loading="lazy" />
-            <span class="map-label enemy l-target"><b>Stardust</b>Crimson Pact</span>
-          </div>
-          <h2>Bigger targets score more</h2>
-          <p>
-            Beat a bigger player and you score more. Beat a much smaller one and you score far less.
-            In Star Thrown, taking on someone your own size or punching up pays more than bullying.
-          </p>
-        </div>
-        <div class="feature">
-          <div class="feature-art art-alliance" aria-hidden="true">
-            <span class="shield"></span>
-            <img class="a-target" src="img/stardom.webp" alt="" loading="lazy" />
-            <img class="a-fleet f1" src="img/fleet.webp" alt="" loading="lazy" />
-            <img class="a-fleet f2" src="img/fleet.webp" alt="" loading="lazy" />
-            <img class="a-fleet f3" src="img/fleet.webp" alt="" loading="lazy" />
-            <img class="a-fleet f4" src="img/fleet.webp" alt="" loading="lazy" />
-            <img class="a-fleet f5" src="img/fleet.webp" alt="" loading="lazy" />
-            <img class="a-fleet f6" src="img/fleet.webp" alt="" loading="lazy" />
-          </div>
-          <h2>Attack one of us, face all of us</h2>
-          <p>
-            When a rival attacks someone in your alliance, your alliance chat gets an alert and your
-            alliance&rsquo;s Fleet Movements screen shows the incoming hostiles, where you can coordinate and
-            calculate the defense.
-          </p>
-        </div>
-        <div class="feature">
-          <div class="feature-art art-round" aria-hidden="true">
-            <img class="a-ghost" src="img/stardom.webp" alt="" loading="lazy" />
-            <span class="orbit"></span>
-            <img class="a-target" src="img/stardom.webp" alt="" loading="lazy" />
-          </div>
-          <h2>A new Stardom every round</h2>
-          <p>
-            Star Thrown&trade; is played in rounds. When one ends, a new round begins: a new Stardom, a new
-            strategy, and changes that may include new ship types, rebalanced stats and new features.
-          </p>
         </div>
       </section>
 
