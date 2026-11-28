@@ -811,7 +811,7 @@
     }
     /* The image has ~10% clear halo on each side; the negative margin tightens logo / Earth / hook (owner, 2026-11-28) */
     .earth-wrap {
-      --earth: clamp(150px, calc(100svh - 570px), 310px);
+      --earth: clamp(150px, calc((100svh - 540px) * 1.136), 310px);  /* phone: uses the sky left under the sign-up (owner, 2026-11-28) */
       position: relative;
       width: var(--earth);
       margin: calc(var(--earth) * -0.06) 0;
