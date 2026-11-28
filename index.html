@@ -843,59 +843,23 @@
       transition: opacity 0.2s, box-shadow 0.2s;
     }
     .gold-btn:hover { opacity: 0.9; box-shadow: 0 0 16px rgba(240, 192, 96, 0.45); }
-    .ig-btn:focus-visible, .gold-btn:focus-visible, .screen-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ig-btn:focus-visible, .gold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* ── Real game screens ──────────────────────────────────────── */
+    /* ── Real game screens: her approved Ad 7 cards, footer strip cropped ── */
     .screens {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
       width: 100%;
       margin: 0 0 2.25rem;
-      text-align: left;
     }
-    .screen {
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(160deg, rgba(255,255,255,0.035) 0%, rgba(79,143,255,0.05) 100%);
-      border: 1px solid rgba(79, 143, 255, 0.16);
-      border-radius: 14px;
-      padding: 1rem 1.1rem 1.1rem;
-    }
-    .screen h2 {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.3rem;
-    }
-    .screen figcaption p {
-      font-size: 0.8rem;
-      font-weight: 300;
-      line-height: 1.6;
-      margin-bottom: 0.8rem;
-    }
-    .screen-frame {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 400px;
-      padding: 0.6rem;
-      background: #070c18;
-      border: 1px solid rgba(79, 143, 255, 0.12);
-      border-radius: 10px;
-    }
-    .screen-frame img {
+    .screen-card {
       display: block;
-      width: auto;
+      width: 100%;
       height: auto;
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 6px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+      border-radius: 14px;
+      border: 1px solid rgba(79, 143, 255, 0.16);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
     }
 
     /* ── Founder card ───────────────────────────────────────────── */
@@ -968,8 +932,6 @@
       .story-art { max-width: 140px; margin: 0 auto; }
       .story-steps { text-align: left; }
       .screens { grid-template-columns: 1fr; }
-      .screen-frame { height: auto; }
-      .screen-frame img { max-height: 480px; }
       .founder { flex-direction: column; text-align: center; padding: 1.25rem 1rem; gap: 1rem; }
     }
 
@@ -1043,7 +1005,7 @@
         <div class="divider"></div>
 
       <div class="signup-wrapper" id="signup">
-        <p class="launch-heading">Be the first to know when it launches.</p>
+        <p class="launch-heading">Know the day it launches.</p>
         <p class="cta-sub">We&rsquo;ll email you when Star Thrown&trade; launches and round registration opens.</p>
         <div class="sib-form">
           <div id="sib-form-container" class="sib-form-container">
@@ -1120,22 +1082,10 @@
       </section>
 
       <section class="screens" aria-label="Real game screens">
-        <figure class="screen">
-          <figcaption><h2>Outbuild.</h2><p>New ship classes. Your fleet, your mix.</p></figcaption>
-          <a class="screen-frame" href="img/screens/c2-ships.webp"><img src="img/screens/c2-ships.webp" width="720" height="565" loading="lazy" alt="The Ships screen: the Shipyard table compares the Archeon and Lycion classes by attack, hull, speed and dodge, and the Build table shows what each costs in gold, power and minerals." /></a>
-        </figure>
-        <figure class="screen">
-          <figcaption><h2>Outlead.</h2><p>Who leads your fleet? A captain adds attack, dodge and firing speed.</p></figcaption>
-          <a class="screen-frame" href="img/screens/c3-captains.webp"><img src="img/screens/c3-captains.webp" width="560" height="1016" loading="lazy" alt="The Captains screen: two captains with their level and experience, controls to assign points and experience, and a newly trained captain, Erix, unlocked." /></a>
-        </figure>
-        <figure class="screen">
-          <figcaption><h2>Outsmart.</h2><p>Four research trees. Mix them however you like.</p></figcaption>
-          <a class="screen-frame" href="img/screens/c4-resource.webp"><img src="img/screens/c4-resource.webp" width="720" height="497" loading="lazy" alt="The Technology screen: the Ship Construction and Resource Management research trees, with research such as Double Asteroid Capture ready to start." /></a>
-        </figure>
-        <figure class="screen">
-          <figcaption><h2>Outplan.</h2><p>See the projected result before you attack.</p></figcaption>
-          <a class="screen-frame" href="img/screens/c5-outcome.webp"><img src="img/screens/c5-outcome.webp" width="640" height="750" loading="lazy" alt="The Battle Calculator: the projected outcome of an attack, with ships lost, value, points and asteroids for each side, and the attacker marked as the winner." /></a>
-        </figure>
+        <img class="screen-card" src="img/screens/outbuild.webp" width="860" height="948" loading="lazy" alt="Outbuild. New ship classes. Your fleet, your mix. A tilted glass panel shows the game&rsquo;s Ships screen: the Shipyard stats and Build rows for the Archeon and Lycion. In front of it, the Technology screen&rsquo;s Ship Construction research, its five Assembly rows outlined in gold: Lycion and Archeon marked Completed; Nocteris, Hyperion and Aegeron with Start buttons. An armada of warships flies at the lower left, back-lit by a blue star." />
+        <img class="screen-card" src="img/screens/outlead.webp" width="860" height="948" loading="lazy" alt="Outlead. Who leads your fleet? A captain adds attack, dodge and firing speed. A glass panel at the left shows the game&rsquo;s Captains screen: Your Captains, Erix and Vekk, with their attack, speed and dodge columns outlined in gold, then Assign Points, Assign XP, Captain Training, and Erix&rsquo;s portrait with &ldquo;Congratulations! Captain Erix Unlocked!&rdquo; A large flagship and an escort fly at the right, lit by a warm sun." />
+        <img class="screen-card" src="img/screens/outsmart.webp" width="860" height="948" loading="lazy" alt="Outsmart. Four research trees: resources, ships, upgrades and intel. Mix them however you like. Two glass panels show the game&rsquo;s Technology screen. At the right, Resource Management is open, from Double Asteroid Capture to Resource Refinement Level 1. At the left, Intelligence is open, from Asteroid Details to Technology Details Scan. Each open tree&rsquo;s bar is outlined in gold. A glinting asteroid belt crosses the card between the panels, lit by a bright star." />
+        <img class="screen-card" src="img/screens/outplan.webp" width="860" height="948" loading="lazy" alt="Outplan. See the projected result before you attack. A glass panel shows the game&rsquo;s Battle Calculator: Projected Outcome, outlined in gold, for Mira Harbor and Wayfarer, then Detailed Outcome, Battle Participants with &ldquo;Scan applied&rdquo;, and the Update, Add, Save, Refresh and Close buttons. Behind it are a rival&rsquo;s ring-shaped station, three red warships, the moon and the edge of the Earth." />
       </section>
 
       <p class="eyebrow eyebrow-center">How it plays</p>
