@@ -784,8 +784,8 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: url(img/hero-space.webp) center / cover;
-      filter: brightness(0.55) saturate(1.2);
+      /* Graphics Designer sky, 2026-11-28 (docs/GraphicDesign/design/site-hero-2026-11-28): final brightness, no filter */
+      background: url(img/hero-sky-phone.webp) center / cover;
       /* The sign-up sits on the hero's own sky; the sky fades into the page instead of a ruled edge (owner, 2026-11-28) */
       -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
       mask-image: linear-gradient(to bottom, #000 80%, transparent);
@@ -909,6 +909,7 @@
     .hero-strip .form-load-error { font-size: 13px; }
     #success-message a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
     .story-genre { margin-bottom: 0.4rem; }
+    @media (min-width: 768px) { .hero-bg { background-image: url(img/hero-sky-desktop.webp); } }
     @media (min-width: 700px) {
       .hero-logo { width: 360px; margin-top: 22px; }
       .earth-wrap { --earth: 340px; }
