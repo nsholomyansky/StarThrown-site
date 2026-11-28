@@ -931,6 +931,90 @@
     .gold-btn:hover { opacity: 0.9; box-shadow: 0 0 16px rgba(240, 192, 96, 0.45); }
     .ig-line a:focus-visible, .gold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+    /* ── How you take it back (Marketing concept B, 2026-11-28): one row on desktop, 2 x 2 where it does not
+       fit, a swipe row on phones. Pictures: img/take-back/, rendered from Marketing's build.py art() ── */
+    .takeback { flex: none; width: min(1180px, calc(100vw - 48px)); margin: 1.75rem 0 2.5rem; text-align: center; }
+    .tb-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: min(26px, 5.7vw);
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #fff4cf 0%, #f0cf86 35%, #c89239 62%, #8a5a1a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(240,192,96,0.35));
+      margin-bottom: 1.4rem;
+    }
+    .tb-row { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; text-align: left; }
+    .tb-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(79,143,255,0.22);
+      background: linear-gradient(160deg, rgba(255,255,255,0.035), rgba(79,143,255,0.06));
+    }
+    .tb-art { position: relative; aspect-ratio: 7 / 5; background: #070c18; }
+    .tb-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .tb-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(10,14,26,0.9);
+      box-shadow: 0 0 10px rgba(240,192,96,0.45);
+      color: var(--gold);
+      font: 700 12px 'Orbitron', sans-serif;
+    }
+    .tb-art .tb-num { position: absolute; left: 12px; top: 12px; }
+    .tb-body { padding: 14px 16px 18px; }
+    .tb-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font: 700 12.5px 'Orbitron', sans-serif;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .tb-title .tb-num { display: none; }
+    .tb-body p { font-size: 14px; font-weight: 300; line-height: 1.55; color: var(--text); }
+    .tb-dots, .tb-swipe { display: none; }
+    @media (max-width: 1099px) { .tb-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 699px) {
+      .takeback { width: 100%; --edge: 24px; }  /* --edge = the page side padding, so the row runs to the screen edge */
+      .tb-row {
+        display: flex;
+        gap: 12px;
+        margin: 0 calc(-1 * var(--edge));
+        padding: 0 var(--edge) 4px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 var(--edge);
+        scrollbar-width: none;
+      }
+      .tb-row::-webkit-scrollbar { display: none; }
+      .tb-card { flex: 0 0 min(300px, 80vw); scroll-snap-align: start; }
+      .tb-art .tb-num { display: none; }
+      .tb-title { font-size: min(13px, 3.45vw); }
+      .tb-title .tb-num { display: inline-flex; }
+      .tb-dots { display: flex; gap: 6px; justify-content: center; margin-top: 16px; }
+      .tb-dots i { width: 8px; height: 8px; border-radius: 4px; background: #2c3b58; transition: width 0.2s, background 0.2s; }
+      .tb-dots i.on { width: 22px; background: var(--gold); }
+      .tb-swipe { display: block; font-size: 12px; font-weight: 500; color: #6b84a8; margin-top: 8px; }
+    }
+    @media (max-width: 480px) { .takeback { --edge: 16px; } }
+
     /* ── Responsive ─────────────────────────────────────────────── */
     @media (max-width: 640px) {
       .features { grid-template-columns: 1fr; }
@@ -1054,28 +1138,55 @@
     <main>
 
 
-      <section class="story" aria-labelledby="story-heading">
-        <div class="story-art" aria-hidden="true">
-          <img src="img/earth.webp" alt="" width="560" height="558" />
-        </div>
-        <div class="story-text">
-          <p class="eyebrow story-genre">Mobile MMO Strategy Game</p>
-          <h2 id="story-heading" class="story-heading">The fight to take back Earth</h2>
-          <p class="story-lead">
-            Humanity was cast out into the stars by AI and left to survive in Stardoms scattered across
-            the void. Now the fight begins to take back Earth.
-          </p>
-          <ol class="story-steps">
-            <li><strong>Build your Stardom.</strong> Grow your fleet, improve your technology, and capture asteroids for resources.</li>
-            <li><strong>Join an alliance.</strong> Team up with real players. Send fleets to defend each other, coordinate in
-              alliance chat, and research alliance technology that helps all alliance members.</li>
-            <li><strong>Take back what&rsquo;s yours.</strong> Win outposts from the machines and rival alliances, and
-              fight together for Earth at the center of the galaxy.</li>
-            <li><strong>Win the round.</strong> When the round ends, the highest-scoring Stardom and the strongest alliance
-              top the final standings.</li>
-          </ol>
-        </div>
+      <section class="takeback" aria-labelledby="takeback-heading">
+        <p class="eyebrow">Mobile MMO Strategy Game</p>
+        <h2 id="takeback-heading" class="tb-heading">How you take it back</h2>
+        <ol class="tb-row" id="tb-row">
+          <li class="tb-card">
+            <div class="tb-art"><img src="img/take-back/1-build.webp" alt="A Stardom, a fleet and the Technology screen" width="840" height="600" loading="lazy" /><span class="tb-num" aria-hidden="true">1</span></div>
+            <div class="tb-body">
+              <h3 class="tb-title"><span class="tb-num" aria-hidden="true">1</span>Build your Stardom.</h3>
+              <p>Grow your fleet, improve your technology, and capture asteroids for resources.</p>
+            </div>
+          </li>
+          <li class="tb-card">
+            <div class="tb-art"><img src="img/take-back/2-alliance.webp" alt="Three allied Stardoms of the Ember Guild" width="840" height="600" loading="lazy" /><span class="tb-num" aria-hidden="true">2</span></div>
+            <div class="tb-body">
+              <h3 class="tb-title"><span class="tb-num" aria-hidden="true">2</span>Join an alliance.</h3>
+              <p>Team up with real players. Send fleets to defend each other, coordinate in alliance chat, and research alliance technology that helps all alliance members.</p>
+            </div>
+          </li>
+          <li class="tb-card">
+            <div class="tb-art"><img src="img/take-back/3-outposts.webp" alt="A human fleet trading fire with an AI outpost" width="840" height="600" loading="lazy" /><span class="tb-num" aria-hidden="true">3</span></div>
+            <div class="tb-body">
+              <h3 class="tb-title"><span class="tb-num" aria-hidden="true">3</span>Take back what&rsquo;s yours.</h3>
+              <p>Win outposts from the machines and rival alliances, and fight together for Earth at the center of the galaxy.</p>
+            </div>
+          </li>
+          <li class="tb-card">
+            <div class="tb-art"><img src="img/take-back/4-win.webp" alt="A Stardom in gold light with a #1 badge" width="840" height="600" loading="lazy" /><span class="tb-num" aria-hidden="true">4</span></div>
+            <div class="tb-body">
+              <h3 class="tb-title"><span class="tb-num" aria-hidden="true">4</span>Win the round.</h3>
+              <p>When the round ends, the highest-scoring Stardom and the strongest alliance top the final standings.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="tb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <p class="tb-swipe" aria-hidden="true">Swipe &rarr;</p>
       </section>
+      <script>
+        // Phone swipe row: the gold dot follows the card in view
+        (function () {
+          var row = document.getElementById('tb-row'), dots = document.querySelectorAll('.tb-dots i');
+          function update() {
+            var step = row.children[0].getBoundingClientRect().width + 12;
+            var k = Math.round(row.scrollLeft / step);
+            if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) k = dots.length - 1;
+            for (var i = 0; i < dots.length; i++) dots[i].className = i === k ? 'on' : '';
+          }
+          row.addEventListener('scroll', update, { passive: true });
+        })();
+      </script>
 
       <p class="eyebrow eyebrow-center">How it plays</p>
 
