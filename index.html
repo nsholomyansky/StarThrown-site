@@ -790,30 +790,6 @@
       -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
       mask-image: linear-gradient(to bottom, #000 80%, transparent);
     }
-    /* Wide screens: humanity's Stardoms (current sprite) hang in the void either side of the AI-held Earth (owner, 2026-11-28) */
-    .hero-sides { display: none; }
-    @media (min-width: 1000px) {
-      .hero-sides {
-        display: block;
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        background:
-          radial-gradient(ellipse 26% 40% at 15% 44%, rgba(70,130,255,0.22), transparent 70%),
-          radial-gradient(ellipse 24% 38% at 85% 50%, rgba(70,130,255,0.2), transparent 70%),
-          radial-gradient(ellipse 18% 26% at 30% 18%, rgba(140,90,255,0.12), transparent 70%);
-      }
-      .sd { position: absolute; height: auto; filter: drop-shadow(0 0 26px rgba(79,143,255,0.55)); animation: sd-drift 9s ease-in-out infinite alternate; }
-      .sd-l1 { width: clamp(170px, 15vw, 270px); left: 8%; top: 27%; rotate: -6deg; }
-      .sd-r1 { width: clamp(140px, 12vw, 220px); right: 10%; top: 38%; rotate: 7deg; animation-delay: -5s; }
-      .sd-l2, .sd-r2 { display: none; opacity: 0.5; filter: blur(1.2px) drop-shadow(0 0 14px rgba(79,143,255,0.5)); }
-      .sd-l2 { width: clamp(60px, 5vw, 100px); left: 25%; top: 12%; rotate: 10deg; animation-delay: -3s; }
-      .sd-r2 { width: clamp(55px, 4.5vw, 90px); right: 24%; top: 16%; rotate: -12deg; animation-delay: -1.5s; }
-      @keyframes sd-drift { from { translate: 0 -7px; } to { translate: 0 7px; } }
-    }
-    @media (min-width: 1240px) { .sd-l2, .sd-r2 { display: block; } }
-    @media (prefers-reduced-motion: reduce) { .sd { animation: none; } }
-
     .hero-logo {
       position: relative;
       flex: none;
@@ -1006,12 +982,6 @@
 
   <header class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-sides" aria-hidden="true">
-      <img src="img/stardom.webp" class="sd sd-l1" alt="" width="420" height="424" loading="lazy" />
-      <img src="img/stardom.webp" class="sd sd-l2" alt="" width="420" height="424" loading="lazy" />
-      <img src="img/stardom.webp" class="sd sd-r1" alt="" width="420" height="424" loading="lazy" />
-      <img src="img/stardom.webp" class="sd sd-r2" alt="" width="420" height="424" loading="lazy" />
-    </div>
     <nav class="site-menu" aria-label="Site">
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu">
         <span></span><span></span><span></span>
