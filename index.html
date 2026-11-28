@@ -786,6 +786,9 @@
       inset: 0;
       background: url(img/hero-space.webp) center / cover;
       filter: brightness(0.55) saturate(1.2);
+      /* The sign-up sits on the hero's own sky; the sky fades into the page instead of a ruled edge (owner, 2026-11-28) */
+      -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+      mask-image: linear-gradient(to bottom, #000 80%, transparent);
     }
     /* Wide screens: humanity's Stardoms (current sprite) hang in the void either side of the AI-held Earth (owner, 2026-11-28) */
     .hero-sides { display: none; }
@@ -871,16 +874,11 @@
       position: relative;
       flex: none;
       width: 100%;
-      padding: 20px 22px 18px;
-      background: linear-gradient(180deg, rgba(8,14,28,0.35), rgba(6,10,20,0.78));
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(227,184,115,0.55);
-      box-shadow: 0 -12px 40px rgba(0,0,0,0.45);
+      padding: 4px 22px 44px;
       scroll-margin-top: 0;
     }
     .strip-inner { max-width: 420px; margin: 0 auto; }
-    .strip-news { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 12px; }
+    .strip-news { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 12px; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
     .hero-strip .brevo-row { flex-direction: column; gap: 8px; }
     .hero-strip #sib-container input.input {
       min-height: 0 !important;
@@ -928,7 +926,7 @@
        holds its size if that sheet fails to load (blocked, slow, or in a preview). */
     .sib-hide-loader-icon { display: none; }
     .progress-indicator__icon { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.15em; margin-right: 0.4em; }
-    .ig-line { font-size: 14px; font-weight: 500; color: #b9c8e2; margin-top: 12px; }
+    .ig-line { font-size: 14px; font-weight: 500; color: #b9c8e2; margin-top: 12px; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
     .ig-line a { color: #7fd8ff; font-weight: 600; text-decoration: none; }
     .ig-line a:hover { text-decoration: underline; text-underline-offset: 2px; }
     .hero-strip .recaptcha-notice { font-size: 11px; margin-top: 6px; }
