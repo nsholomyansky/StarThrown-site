@@ -902,6 +902,10 @@
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
     }
     .hero-strip .sib-form-block__button:hover::after { left: 120%; }
+    /* Brevo's loader icon: hidden until submit. sib-styles.css does this too; kept here so the button
+       holds its size if that sheet fails to load (blocked, slow, or in a preview). */
+    .sib-hide-loader-icon { display: none; }
+    .progress-indicator__icon { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.15em; margin-right: 0.4em; }
     .ig-line { font-size: 14px; font-weight: 500; color: #b9c8e2; margin-top: 12px; }
     .ig-line a { color: #7fd8ff; font-weight: 600; text-decoration: none; }
     .ig-line a:hover { text-decoration: underline; text-underline-offset: 2px; }
