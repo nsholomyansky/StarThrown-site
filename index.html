@@ -778,10 +778,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      height: 100vh;
-      height: 100svh;
-      min-height: 560px;
-      max-height: 1000px;
       overflow: hidden;
       text-align: center;
     }
@@ -799,11 +795,12 @@
       margin-top: 16px;
       filter: drop-shadow(0 4px 18px rgba(0,0,0,0.85));
     }
-    /* Earth takes whatever height is left, so a short phone shrinks Earth, never the logo or type */
+    /* The hero is sized by its content. On a phone, Earth takes the height the screen has left
+       (the strip lands at the bottom of screen 1), shrinking first on a short phone but never below
+       150px; on desktop it is a fixed 340px and the form sits a little lower (owner, 2026-11-28). */
     .hero-earth {
       position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
+      flex: none;
       width: 100%;
       display: flex;
       align-items: center;
@@ -812,8 +809,7 @@
     }
     .earth-wrap {
       position: relative;
-      height: 100%;
-      max-height: 310px;
+      width: clamp(150px, calc(100svh - 570px), 310px);
       aspect-ratio: 1 / 1;
     }
     .earth-wrap::before {
@@ -915,7 +911,7 @@
     .story-genre { margin-bottom: 0.4rem; }
     @media (min-width: 700px) {
       .hero-logo { width: 360px; margin-top: 22px; }
-      .earth-wrap { max-height: 340px; }
+      .earth-wrap { width: 340px; }
       .hook { font-size: 30px; }
     }
 
@@ -1155,7 +1151,7 @@
         <a href="/support">Support</a>
       </div>
     </nav>
-    <img src="StarThrownLogo.png" alt="Star Thrown" class="hero-logo" width="1024" height="576" />
+    <img src="img/logo.webp" alt="Star Thrown" class="hero-logo" width="760" height="491" />
     <div class="hero-earth" aria-hidden="true"><span class="earth-wrap"><img src="img/ai-earth.webp" alt="" width="680" height="680" /></span></div>
     <h1 class="hook">AI took Earth.<span class="hook-gold">Humans want it back.</span></h1>
     <div class="hero-strip" id="signup">
