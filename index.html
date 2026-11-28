@@ -805,11 +805,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 0 14px;
     }
+    /* The image has ~10% clear halo on each side; the negative margin tightens logo / Earth / hook (owner, 2026-11-28) */
     .earth-wrap {
+      --earth: clamp(150px, calc(100svh - 570px), 310px);
       position: relative;
-      width: clamp(150px, calc(100svh - 570px), 310px);
+      width: var(--earth);
+      margin: calc(var(--earth) * -0.06) 0;
       aspect-ratio: 1 / 1;
     }
     .earth-wrap::before {
@@ -911,7 +913,7 @@
     .story-genre { margin-bottom: 0.4rem; }
     @media (min-width: 700px) {
       .hero-logo { width: 360px; margin-top: 22px; }
-      .earth-wrap { width: 340px; }
+      .earth-wrap { --earth: 340px; }
       .hook { font-size: 30px; }
     }
 
