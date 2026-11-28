@@ -956,67 +956,44 @@
     }
     .hl-outcome { left: 3%; top: 1.6%; width: 94%; height: 23%; }
 
-    /* ── Founder card ───────────────────────────────────────────── */
+    /* ── Founder card = the closing panel: photo, heading, line, then the two actions ── */
     .founder {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
       width: 100%;
-      max-width: 640px;
-      margin: 0 0 2.25rem;
-      padding: 1.5rem 1.75rem;
-      text-align: left;
+      max-width: 560px;
+      margin: 0 0 2rem;
+      padding: 1.75rem 1.5rem 1.5rem;
+      text-align: center;
       border-radius: 16px;
       background:
-        radial-gradient(ellipse at 15% 50%, rgba(240,192,96,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 20%, rgba(240,192,96,0.10) 0%, transparent 60%),
         linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(240,192,96,0.04) 100%);
       border: 1px solid rgba(240, 192, 96, 0.22);
+      box-shadow: 0 0 40px rgba(240, 192, 96, 0.05), inset 0 1px 0 rgba(255,255,255,0.05);
     }
     .founder-photo {
-      flex: none;
       width: 156px;
       height: 156px;
       border-radius: 50%;
       border: 3px solid var(--gold);
       box-shadow: 0 0 0 1px rgba(240,192,96,0.35), 0 0 28px rgba(240,192,96,0.3);
       object-fit: cover;
+      margin-bottom: 1.1rem;
     }
     .founder-heading {
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
     }
-    .founder-quote { font-size: 1rem; color: var(--white); line-height: 1.5; margin-bottom: 0.3rem; }
-    .founder-sign { font-size: 0.85rem; color: var(--gold); margin-bottom: 0.75rem; }
-    .founder-follow { font-size: 0.75rem; }
-    .founder-follow a, .closing-line a { color: var(--accent); text-underline-offset: 2px; }
-
-    /* ── Closing panel ──────────────────────────────────────────── */
-    .closing {
-      width: 100%;
-      max-width: 520px;
-      text-align: center;
-      background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(79,143,255,0.06) 100%);
-      border: 1px solid rgba(79, 143, 255, 0.22);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 0 40px rgba(79, 143, 255, 0.06), inset 0 1px 0 rgba(255,255,255,0.05);
-    }
-    .closing-heading {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
+    .founder-line { font-size: 0.9rem; color: var(--text); line-height: 1.6; max-width: 26rem; margin-bottom: 1.1rem; }
     .closing-line { font-size: 0.8rem; margin-top: 0.9rem; }
+    .closing-line a { color: var(--accent); text-underline-offset: 2px; }
     .closing-discord { color: var(--text-muted); margin-top: 0.5rem; }
 
     /* ── Responsive ─────────────────────────────────────────────── */
@@ -1033,7 +1010,7 @@
       .s-plan .glass { width: 92%; max-width: none; margin: -2.2rem auto 0; transform: rotateY(-4deg) rotateX(1.5deg); }
       .target { order: 0; width: 128px; height: 128px; align-self: flex-end; margin-right: 6%; }
       .target .sp { width: 104px; left: 12px; top: 12px; }
-      .founder { flex-direction: column; text-align: center; padding: 1.25rem 1rem; gap: 1rem; }
+      .founder { padding: 1.5rem 1rem 1.25rem; }
     }
 
     @media (max-width: 480px) {
@@ -1325,16 +1302,10 @@
 
       <section class="founder" aria-labelledby="founder-heading">
         <img class="founder-photo" src="img/founder.webp" width="340" height="340" alt="Stardust, who made Star Thrown" />
-        <div class="founder-text">
-          <h2 id="founder-heading" class="founder-heading">Made by one person.</h2>
-          <p class="founder-follow"><a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener">Follow along on Instagram: @StarThrownGame</a></p>
-        </div>
-      </section>
-
-      <section class="closing" aria-labelledby="closing-heading">
-        <h2 id="closing-heading" class="closing-heading">Be there on launch day.</h2>
+        <h2 id="founder-heading" class="founder-heading">Support a solo dev.</h2>
+        <p class="founder-line">Star Thrown&trade; is made by one person. Sign up for the launch email and follow along on Instagram.</p>
         <a href="#signup" class="gold-btn">Notify Me</a>
-        <p class="closing-line">Or follow <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener">@StarThrownGame</a> on Instagram.</p>
+        <p class="closing-line">Or follow <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener">@StarThrownGame</a> on Instagram</p>
         <p class="closing-line closing-discord">Questions? Ask in our <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener">Discord</a>.</p>
       </section>
 
