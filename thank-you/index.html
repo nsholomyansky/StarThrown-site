@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>You're in — Star Thrown</title>
+  <title>You&rsquo;re on the list — Star Thrown</title>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -144,6 +144,24 @@
       margin-bottom: 2rem;
     }
 
+    .ig-btn {
+      display: inline-block;
+      padding: 0.55rem 1.2rem;
+      border: 1px solid rgba(120, 170, 255, 0.55);
+      border-radius: 6px;
+      color: #a9cfff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin: 0.75rem 0 2rem;
+      transition: border-color 0.2s, box-shadow 0.2s, color 0.2s;
+    }
+    .ig-btn:hover {
+      border-color: rgba(170, 205, 255, 0.85);
+      color: #d8e8ff;
+      box-shadow: 0 0 14px rgba(79, 143, 255, 0.3);
+    }
+    .ig-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .back-link {
       font-size: 0.8rem;
       font-weight: 500;
@@ -199,15 +217,14 @@
         </svg>
       </div>
 
-      <h1 class="heading">You're in.</h1>
+      <h1 class="heading">You&rsquo;re on the list.</h1>
 
       <div class="divider"></div>
 
-      <p class="message">
-        We'll notify you the moment Star Thrown launches on iOS and Android and round registration opens.
-      </p>
+      <p class="message">We&rsquo;ll email you when Star Thrown launches and round registration opens.</p>
+      <p class="message">Until then, follow @StarThrownGame on Instagram.</p>
 
-      <p class="tagline">Cast to the Stars. Conquer what is yours.</p>
+      <a href="https://www.instagram.com/starthrowngame/" class="ig-btn" target="_blank" rel="noopener">Follow on Instagram</a>
 
       <a href="/" class="back-link">← Back to starthrown.com</a>
 

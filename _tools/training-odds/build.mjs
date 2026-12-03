@@ -788,6 +788,7 @@ ${galaxies.map(g => renderGalaxy(g, t, f)).join('\n\n')}
       <a href="/privacy" class="studio-link">${esc(t['footer.privacy'])}</a>
       <a href="/terms" class="studio-link">${esc(t['footer.terms'])}</a>
       <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener" class="studio-link">${esc(t['footer.discord'])}</a>
+      <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener" class="studio-link">Instagram</a>
       <a href="mailto:press@boundlessalchemy.io" class="studio-link">${fmt(esc(t['footer.press']), { email: 'press@boundlessalchemy.io' })}</a>
     </nav>
   </footer>
