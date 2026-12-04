@@ -105,8 +105,9 @@ on the next hourly run. `--now <Unix ms>` stands in for the clock in tests and p
 
 ## Switch to production
 
-**Now: `databaseHost` is staging (`starthrown-staging-default-rtdb.firebaseio.com`), the beta's database,
-because the beta testers are the only players (owner, 2026-11-03). At launch, switch with the steps below.**
+**Now: `databaseHost` is production (`aiwarsprod-default-rtdb.firebaseio.com`), switched by BL-694. It was staging
+(`starthrown-staging-default-rtdb.firebaseio.com`) during the beta (owner, 2026-11-03). Steps 1 and 2 were already true
+when it switched: production's document was public and built all pages cleanly (dry run 2026-12-03).**
 
 1. Deploy the `publicTrainingOdds` security rule (`.read: true`, `.write: false`) and the publisher to
    the production project first.
