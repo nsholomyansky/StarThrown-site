@@ -852,7 +852,15 @@
     // An environment with config: null is skipped. Before filling one in, it
     // needs a web app registered for this site AND deleteUserAccount deployed.
     const ENVIRONMENTS = [
-      { key: 'live',    label: 'Star Thrown',           config: null },  // aiwarsprod: add at launch
+      { key: 'live',    label: 'Star Thrown',           config: {        // aiwarsprod, web app "Star Thrown Website"
+        apiKey:            "AIzaSyDKM4gMaxos04hJmLbrubKhOB3Q1ylbJGE",  // site-only key: starthrown.com referrers, Identity Toolkit + Token Service
+        authDomain:        "aiwarsprod.firebaseapp.com",
+        databaseURL:       "https://aiwarsprod-default-rtdb.firebaseio.com",
+        projectId:         "aiwarsprod",
+        storageBucket:     "aiwarsprod.firebasestorage.app",
+        messagingSenderId: "653718109293",
+        appId:             "1:653718109293:web:587756008cc6f1fb645364"
+      } },
       { key: 'beta',    label: 'Star Thrown — beta',    config: {        // starthrown-staging, web app "Star Thrown Website"
         apiKey:            "AIzaSyA2KMtcgCbzkKirHByYLhR8qNPbdQ1s8ZQ",  // site-only key: starthrown.com referrers, Identity Toolkit + Token Service
         authDomain:        "starthrown-staging.firebaseapp.com",
