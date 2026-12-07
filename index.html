@@ -22,10 +22,8 @@
   <meta name="twitter:image" content="https://starthrown.com/share-card.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css" />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/vendor/brevo/sib-styles.css" />
 
   <style>
     *, *::before, *::after {
@@ -905,6 +903,7 @@
     .ig-line { font-size: 14px; font-weight: 500; color: #b9c8e2; margin-top: 12px; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
     .ig-line a { color: #7fd8ff; font-weight: 600; text-decoration: none; }
     .ig-line a:hover { text-decoration: underline; text-underline-offset: 2px; }
+    .consent-note { font-size: 12px; color: #b9c8e2; margin-top: 8px; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
     .hero-strip .recaptcha-notice { font-size: 11px; margin-top: 6px; }
     .hero-strip .form-load-error { font-size: 13px; }
     #success-message a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -1225,7 +1224,7 @@
                     </div>
                   </div>
                   <div class="sib-form-block brevo-btn-wrap">
-                    <button class="sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit">
+                    <button class="sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit" aria-describedby="consent-note">
                       <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512"><path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/></svg>
                       Notify me at launch
                     </button>
@@ -1240,6 +1239,7 @@
             </div>
           </div>
         </div>
+        <p class="consent-note" id="consent-note">Signing up loads Brevo and Google reCAPTCHA, which use cookies.</p>
         <p class="ig-line">or follow <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener">@StarThrownGame</a> on Instagram</p>
         <p class="recaptcha-notice">Protected by reCAPTCHA — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a></p>
       </div>
@@ -1482,18 +1482,16 @@
     var AUTOHIDE = Boolean(0);
   </script>
   <script>
-    // If Brevo's script or reCAPTCHA has not loaded (blocked, slow or failing on the
-    // device), a tap on the button falls through to a plain POST and the visitor lands
-    // on Brevo's raw JSON error. This guard stops that plain POST: it waits up to 8 s for
-    // both to be ready and then submits again, or shows a plain message. If a script
-    // fails to load, or is still missing 3 s after the page loads, the message shows
-    // before the form is filled in.
+    // BL-702 (EU ePrivacy art. 5(3)): Brevo's script and Google reCAPTCHA load only when the
+    // visitor taps the button with a valid email; the note under the form says so, and the tap is
+    // the agreement. Nothing from Brevo or Google loads with the page. The first tap waits up to
+    // 15 s for both scripts, then submits again; if a script fails to load (an ad blocker, VPN or
+    // network filter) or is still missing, a plain message shows instead of Brevo's raw error page.
     (function () {
       var form = document.getElementById('sib-form');
       var note = document.getElementById('FORM_load_error');
       var btn = document.querySelector('button[form="sib-form"]');
-      var blocked = false, waiting = false;
-      var BEFORE = 'This sign-up form didn’t load. Try reloading the page. If it still doesn’t load, an ad blocker, VPN or network filter may be blocking it. Turn it off, or switch to another browser or to mobile data, and try again.';
+      var blocked = false, waiting = false, requested = false;
       var AFTER = 'Sign-up didn’t go through: the form hadn’t finished loading. Try reloading the page. If that doesn’t work, an ad blocker, VPN or network filter may be blocking it. Turn it off, or switch to another browser or to mobile data.';
       function ready() {
         return typeof window.invisibleCaptchaCallback === 'function' &&
@@ -1504,21 +1502,30 @@
         note.hidden = false;
         if (scroll) note.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }
-      window.sibFormLoadFailed = function () { blocked = true; show(BEFORE); };
-      window.addEventListener('load', function () {
-        setTimeout(function () { if (!ready() && !waiting) show(BEFORE); }, 3000);
-      });
+      function loadScripts() {
+        if (requested) return;
+        requested = true;
+        ['https://sibforms.com/forms/end-form/build/main.js',
+         'https://www.google.com/recaptcha/api.js?hl=en'].forEach(function (src) {
+          var el = document.createElement('script');
+          el.src = src;
+          el.async = true;
+          el.onerror = function () { blocked = true; };
+          document.body.appendChild(el);
+        });
+      }
       form.addEventListener('submit', function (e) {
         if (ready()) { note.hidden = true; return; }
         e.preventDefault();
         e.stopImmediatePropagation();
+        loadScripts();
         if (blocked) { show(AFTER, true); return; }
         if (waiting) return;
         waiting = true;
         btn.disabled = true;
         var tries = 0;
         var timer = setInterval(function () {
-          if (!ready() && ++tries < 32) return;
+          if (!ready() && !blocked && ++tries < 60) return;
           clearInterval(timer);
           waiting = false;
           btn.disabled = false;
@@ -1528,8 +1535,6 @@
       }, true);
     }());
   </script>
-  <script defer src="https://sibforms.com/forms/end-form/build/main.js" onerror="sibFormLoadFailed()"></script>
-  <script async defer src="https://www.google.com/recaptcha/api.js?hl=en" onerror="sibFormLoadFailed()"></script>
 
 </body>
 </html>

@@ -716,9 +716,7 @@ ${alternates.join('\n')}
   <meta property="og:site_name" content="Star Thrown" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
 
   <style>${CSS}${hasNotice ? NOTICE_CSS : ''}  </style>
 </head>
