@@ -269,6 +269,12 @@
 
     .back-row { text-align: center; }
 
+    /* ── Youth protection officer (Germany, JMStV §7(1)) ──────── */
+    #jugendschutz { margin-bottom: 3rem; scroll-margin-top: 1.5rem; }
+    #jugendschutz .panel-heading { overflow-wrap: anywhere; }
+    #jugendschutz .panel-text { margin-bottom: 0.35rem; }
+    #jugendschutz .contact-email { margin-bottom: 0; }
+
     /* ── Footer ───────────────────────────────────────────────── */
     footer {
       position: relative;
@@ -418,6 +424,16 @@
         <a href="/terms#report-illegal-content" class="link-card">Report illegal content</a>
       </nav>
 
+      <!-- Youth protection officer for Germany (JMStV §7(1)); linked from every footer -->
+      <section class="info-panel" id="jugendschutz" lang="de" aria-labelledby="jugendschutz-heading">
+        <h2 class="panel-heading" id="jugendschutz-heading">Jugendschutz&shy;beauftragter (Deutschland)</h2>
+        <p class="panel-text">
+          JUSCHB.de, Andreas Pörtner<br />
+          Im Bruch 31, 56414 Hundsangen
+        </p>
+        <p class="panel-text">E-Mail: <a href="mailto:jugendschutz@juschb.de" class="contact-email">jugendschutz@juschb.de</a></p>
+      </section>
+
       <!-- Back to home -->
       <p class="back-row"><a href="/" class="faq-btn">← Back to home</a></p>
 
@@ -431,6 +447,7 @@
       <a href="/terms" class="studio-link">Terms of Service</a>
       <a href="/terms#report-illegal-content" class="studio-link">Report illegal content</a>
       <a href="/ko/privacy" lang="ko" class="studio-link">개인정보 처리방침(한국)</a>
+      <a href="/support#jugendschutz" lang="de" class="studio-link">Jugendschutz</a>
       <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener" class="studio-link">Discord</a>
       <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener" class="studio-link">Instagram</a>
       <a href="mailto:press@boundlessalchemy.io" class="studio-link">Press: press@boundlessalchemy.io</a>
