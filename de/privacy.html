@@ -266,7 +266,9 @@
     <dl>
       <dt>Profilbilder</dt>
       <dd>
-        Wenn Sie ein Profilbild hochladen, speichern wir es bei Google (Firebase Cloud Storage). Verkleinerte Kopien werden
+        Wenn Sie ein Profilbild hochladen, speichern wir es bei Google (Firebase Cloud Storage). Bevor andere Spieler es
+        sehen, prüft der Bildprüfungsdienst von Google (Cloud Vision) es auf nicht jugendfreie oder gewalttätige Inhalte; ein
+        Bild, das die Prüfung nicht besteht, wird gelöscht. Verkleinerte Kopien werden
         anderen Spielern angezeigt und können von jedem aufgerufen werden, der den Link dazu hat. Ihre Bilder werden
         gelöscht, wenn Ihr Konto gelöscht wird.
       </dd>
@@ -274,11 +276,20 @@
       <dt>Kaufaufzeichnungen</dt>
       <dd>
         Apple oder Google wickelt jede Zahlung ab, und wir sehen Ihre Kartendaten nie. Für jeden Kauf speichern wir den
-        Artikel, den Store, den Zeitpunkt, einen Fingerabdruck des Store-Belegs, die eigenen Kennungen des Stores für den
+        Artikel, den Store, das Land Ihres Store-Kontos, den Zeitpunkt, einen Fingerabdruck des Store-Belegs, die eigenen Kennungen des Stores für den
         Kauf (etwa dessen Bestellnummer) sowie das Stardom, die Galaxie oder die Runde, für die der Artikel bestimmt war,
         verknüpft mit Ihrer Konto-ID. Wir verwenden diese Aufzeichnungen, um Ihnen Ihre Artikel bereitzustellen,
         Rückerstattungen abzuwickeln, Betrug zu verhindern und steuerliche Pflichten zu erfüllen. Sie werden nach der
         Löschung Ihres Kontos aufbewahrt und 7 Jahre nach dem Kauf bzw. der Rückerstattung automatisch gelöscht.
+      </dd>
+
+      <dt>Zustimmung zum Kapitänstraining</dt>
+      <dd>
+        Wenn Ihr App-Store-Konto in der EU, im EWR oder im Vereinigten Königreich geführt wird oder wir das Land nicht
+        ermitteln können, bittet das Spiel Sie vor Ihrem ersten Kapitänstraining um Ihre Zustimmung. Wir bewahren einen
+        Nachweis Ihrer Zustimmung auf: den Text, dem Sie zugestimmt haben, seine Sprache, den Zeitpunkt Ihrer Zustimmung, das
+        Land Ihres Stores, die Plattform Ihres Telefons, Ihre Spielversion und ob unsere Bestätigungs-E-Mail gesendet wurde.
+        Diese E-Mail senden wir über Brevo an die Adresse Ihres Kontos. Der Nachweis wird zusammen mit Ihrem Konto gelöscht.
       </dd>
 
       <dt>Chat-Diagnosedaten</dt>

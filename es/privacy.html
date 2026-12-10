@@ -161,7 +161,7 @@
 
     <p class="meta">
       Boundless Alchemy LLC<br />
-      Última actualización: 7 de diciembre de 2026<br />
+      Última actualización: 10 de diciembre de 2026<br />
       Contacto: <a href="mailto:support@starthrown.com">support@starthrown.com</a><br />
       Responsable de privacidad (la persona que rinde cuentas en materia de privacidad; en Quebec, la persona a cargo de la
       protección de la información personal; en Singapur, nuestro Data Protection Officer): Boundless Alchemy LLC, 5794 Bird Rd, Unit #543, Miami, FL 33155, USA,
@@ -254,7 +254,9 @@
     <dl>
       <dt>Fotos de perfil</dt>
       <dd>
-        Si sube una foto de perfil, la almacenamos en Google (Firebase Cloud Storage). Se muestran copias más pequeñas a
+        Si sube una foto de perfil, la almacenamos en Google (Firebase Cloud Storage). Antes de que
+        otros jugadores la vean, el servicio de comprobación de imágenes de Google (Cloud Vision) comprueba si tiene contenido
+        para adultos o violento, y una foto que no supera la comprobación se elimina. Se muestran copias más pequeñas a
         otros jugadores, y cualquier persona que tenga su enlace puede verlas. Sus fotos se eliminan cuando se elimina su
         cuenta.
       </dd>
@@ -262,11 +264,20 @@
       <dt>Registros de compras</dt>
       <dd>
         Apple o Google gestionan todos los pagos y nunca vemos los datos de su tarjeta. De cada compra conservamos el
-        artículo, la tienda, la hora, una huella digital del recibo de la tienda, los identificadores propios de la tienda
+        artículo, la tienda, el país de su cuenta de la tienda, la hora, una huella digital del recibo de la tienda, los identificadores propios de la tienda
         para la compra (como su ID de pedido) y el stardom, la galaxia o la ronda para la que era el artículo, vinculados al
         ID de su cuenta. Los utilizamos para entregarle sus artículos, gestionar reembolsos, prevenir el fraude y cumplir
         las obligaciones fiscales. Se conservan después de que elimine su cuenta y se eliminan automáticamente 7 años
         después de la compra o del reembolso.
+      </dd>
+
+      <dt>Consentimiento para el entrenamiento de capitanes</dt>
+      <dd>
+        Si su cuenta de la tienda de aplicaciones está en la UE, el EEE o el Reino Unido, o si no podemos saber su país, el
+        juego le pide su consentimiento antes de su primer entrenamiento de capitán. Conservamos un registro de su
+        consentimiento: el texto que aceptó, su idioma, cuándo lo aceptó, el país de su tienda, la plataforma de su teléfono,
+        la versión de su juego y si se envió nuestro correo electrónico de confirmación. Enviamos ese correo a la dirección
+        de su cuenta a través de Brevo. El registro se elimina con su cuenta.
       </dd>
 
       <dt>Diagnóstico del chat</dt>
