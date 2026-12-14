@@ -1,0 +1,42 @@
+/* Store block (BL-706): ONE pattern, used on the home page (#signup), /thank-you/ and /404.html.
+   Markup: .store-block > .store-when (label + date, hidden by an inline script from 2026-12-19T17:00Z)
+           + .store-row > two a.gold-btn.store-btn (App Store first).
+   Badge swap: put the official badge <img> inside each a.store-btn (alt "Download on the App Store" /
+   "Get it on Google Play") and restyle .store-btn here only. */
+.store-block { width: 100%; text-align: center; }
+.store-when { margin: 0 0 14px; }
+.store-when[hidden] { display: none; }
+.store-label { font-size: 14px; font-weight: 500; color: #d8e4f5; line-height: 1.4; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
+.store-date {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(20px, 6.2vw, 30px);
+  line-height: 1.2;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #fff4cf 0%, #f0cf86 35%, #c89239 60%, #8a5a1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.6)) drop-shadow(0 0 14px rgba(227,184,115,0.35));
+}
+.store-block .store-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.store-block .store-btn {
+  flex: 1 1 250px;
+  max-width: 300px;
+  display: inline-block;
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #8a6010 0%, #f0c060 100%);
+  color: #05080f;
+  border-radius: 6px;
+  padding: 0.8rem 1.2rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: opacity 0.2s, box-shadow 0.2s;
+}
+.store-block .store-btn:hover { opacity: 0.9; box-shadow: 0 0 16px rgba(240, 192, 96, 0.45); }
+.store-block .store-btn:focus-visible { outline: 2px solid #4f8fff; outline-offset: 2px; }
