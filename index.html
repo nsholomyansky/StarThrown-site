@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://starthrown.com" />
   <meta property="og:title" content="Star Thrown — AI took Earth. Humans want it back." />
-  <meta property="og:description" content="A massively multiplayer strategy game set in Space, built by one person. Coming soon to iPhone and Android." />
+  <meta property="og:description" content="A massively multiplayer strategy game set in Space, built by one person. Out now on iPhone and Android." />
   <meta property="og:image" content="https://starthrown.com/share-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -18,12 +18,11 @@
   <meta property="og:site_name" content="Star Thrown" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Star Thrown — AI took Earth. Humans want it back." />
-  <meta name="twitter:description" content="A massively multiplayer strategy game set in Space, built by one person. Coming soon to iPhone and Android." />
+  <meta name="twitter:description" content="A massively multiplayer strategy game set in Space, built by one person. Out now on iPhone and Android." />
   <meta name="twitter:image" content="https://starthrown.com/share-card.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/fonts/fonts.css" />
-  <link rel="stylesheet" href="/vendor/brevo/sib-styles.css" />
 
   <style>
     *, *::before, *::after {
@@ -929,6 +928,8 @@
     }
     .gold-btn:hover { opacity: 0.9; box-shadow: 0 0 16px rgba(240, 192, 96, 0.45); }
     .ig-line a:focus-visible, .gold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .store-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 4px 0 2px; }
+    .store-btn { min-width: 150px; text-align: center; font-size: 0.95rem; padding: 0.8rem 1.6rem; }
 
     /* ── How you take it back (Marketing concept B, 2026-11-28): one row on desktop, 2 x 2 where it does not
        fit, a swipe row on phones. Pictures: img/take-back/, rendered from Marketing's build.py art() ── */
@@ -1193,55 +1194,12 @@
     <h1 class="hook">AI took Earth.<span class="hook-gold">Humans want it back.</span></h1>
     <div class="hero-strip" id="signup">
       <div class="strip-inner">
-        <p class="strip-news">Coming soon to iPhone and Android.</p>
-        <div class="sib-form">
-          <div id="sib-form-container" class="sib-form-container">
-            <div id="error-message" class="sib-form-message-panel" style="font-size:14px;text-align:left;color:#ff4949;background-color:rgba(255,73,73,0.1);border-color:#ff4949;border-radius:6px;max-width:100%;">
-              <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
-                <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 40c118.621 0 216 96.075 216 216 0 119.291-96.61 216-216 216-119.244 0-216-96.562-216-216 0-119.203 96.602-216 216-216m0-32C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm-11.49 120h22.979c6.823 0 12.274 5.682 11.99 12.5l-7 168c-.268 6.428-5.556 11.5-11.99 11.5h-8.979c-6.433 0-11.722-5.073-11.99-11.5l-7-168c-.283-6.818 5.167-12.5 11.99-12.5zM256 340c-15.464 0-28 12.536-28 28s12.536 28 28 28 28-12.536 28-28-12.536-28-28-28z"/></svg>
-                <span class="sib-form-message-panel__inner-text">Your subscription could not be saved. Please try again.</span>
-              </div>
-            </div>
-            <div></div>
-            <div id="success-message" class="sib-form-message-panel" style="font-size:14px;text-align:left;color:#13ce66;background-color:rgba(19,206,102,0.1);border-color:#13ce66;border-radius:6px;max-width:100%;">
-              <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
-                <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon"><path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 464c-118.664 0-216-96.055-216-216 0-118.663 96.055-216 216-216 118.664 0 216 96.055 216 216 0 118.663-96.055 216-216 216zm141.63-274.961L217.15 376.071c-4.705 4.667-12.303 4.637-16.97-.068l-85.878-86.572c-4.667-4.705-4.637-12.303.068-16.97l8.52-8.451c4.705-4.667 12.303-4.637 16.97.068l68.976 69.533 163.441-162.13c4.705-4.667 12.303-4.637 16.97.068l8.451 8.52c4.668 4.705 4.637 12.303-.068 16.97z"/></svg>
-                <span class="sib-form-message-panel__inner-text">Almost there! Check your inbox and tap the link to confirm. While you wait, follow <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener">@StarThrownGame</a> on Instagram.</span>
-              </div>
-            </div>
-            <div></div>
-            <div id="sib-container" class="sib-container--large sib-container--vertical">
-              <form id="sib-form" method="POST" action="https://f14a0655.sibforms.com/serve/MUIFAM7RWIqRJslfrd9QwbeEulJRmpZ0WetpLElaD0QyizMnEHeqsx3BVFVj-1aNA2Tkvuda7V7gQoAvuaK_Xl248pGm8vHnFhgHZ67gJBCbGfE0TpLxaXIm3_nAgimrY3F3R_FntghlF8i2UcEMLJj_crjwSpPhHILLQsAVpBGrUn_f1yw8lkqCO0d6CXdQ8afk4_kjc6hDg_NGdA==" data-type="subscription">
-                <div class="brevo-row">
-                  <div class="sib-input sib-form-block">
-                    <div class="form__entry entry_block">
-                      <div class="form__label-row">
-                        <div class="entry__field">
-                          <input class="input" type="text" id="EMAIL" name="EMAIL" autocomplete="off" value="" placeholder="your@email.com" data-required="true" required />
-                        </div>
-                      </div>
-                      <label class="entry__error entry__error--primary"></label>
-                    </div>
-                  </div>
-                  <div class="sib-form-block brevo-btn-wrap">
-                    <button class="sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit" aria-describedby="consent-note">
-                      <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512"><path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/></svg>
-                      Notify me at launch
-                    </button>
-                  </div>
-                </div>
-                <!-- Shown by the load guard at the end of the page -->
-                <p class="form-load-error" id="FORM_load_error" role="alert" hidden></p>
-                <div class="g-recaptcha" data-sitekey="6Lcc2twsAAAAAC3sl0NAh5w-azkjzNMRzPU5wo6F" data-callback="invisibleCaptchaCallback" data-size="invisible"></div>
-                <input type="text" name="email_address_check" value="" class="input--hidden">
-                <input type="hidden" name="locale" value="en">
-              </form>
-            </div>
-          </div>
+        <p class="strip-news">Out now on iPhone and Android.</p>
+        <div class="store-row">
+          <a class="gold-btn store-btn" href="https://apps.apple.com/app/id6781040218" rel="noopener">App Store</a>
+          <a class="gold-btn store-btn" href="https://play.google.com/store/apps/details?id=com.starthrown" rel="noopener">Google Play</a>
         </div>
-        <p class="consent-note" id="consent-note">Signing up loads Brevo and Google reCAPTCHA, which use cookies.</p>
         <p class="ig-line">or follow <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener">@StarThrownGame</a> on Instagram</p>
-        <p class="recaptcha-notice">Protected by reCAPTCHA — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a></p>
       </div>
     </div>
   </header>
@@ -1339,7 +1297,7 @@
         <button type="button" class="share-btn" id="share-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1005" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share Star Thrown</button>
         <p class="share-note" id="share-note" role="status" hidden>&#10003; Link copied</p>
         <input class="share-link" id="share-link" type="text" value="https://starthrown.com/" readonly aria-label="Link to Star Thrown" hidden />
-        <p class="closing-line">Not on the launch list yet? <a href="#signup" id="notify-up">Notify me &uarr;</a></p>
+        <p class="closing-line">Don&rsquo;t have it yet? <a href="#signup" id="get-up">Get Star Thrown &uarr;</a></p>
         <p class="closing-line closing-discord">Questions? Ask in our <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener">Discord</a>.</p>
       </section>
       <script>
@@ -1364,9 +1322,9 @@
                 .catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
             } else copy();
           });
-          // Notify me: back up to the sign-up, cursor in the email field
-          document.getElementById('notify-up').addEventListener('click', function (e) {
-            var signup = document.getElementById('signup'), email = document.getElementById('EMAIL');
+          // Get Star Thrown: back up to the store buttons, focus on the first
+          document.getElementById('get-up').addEventListener('click', function (e) {
+            var signup = document.getElementById('signup'), email = document.querySelector('.store-btn');
             if (!signup) return;
             e.preventDefault();
             var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1396,7 +1354,7 @@
       <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener" class="studio-link">Instagram</a>
       <a href="mailto:press@boundlessalchemy.io" class="studio-link">Press: press@boundlessalchemy.io</a>
     </nav>
-    <p class="footer-press">iPhone is a trademark of Apple Inc., registered in the U.S. and other countries and regions.</p>
+    <p class="footer-press">iPhone is a trademark of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
   </footer>
 
   <script>
@@ -1475,68 +1433,6 @@
     }());
   </script>
 
-  <script>
-    window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
-    window.LOCALE = 'en';
-    window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "The information provided is invalid. Please review the field format and try again.";
-    window.REQUIRED_ERROR_MESSAGE = "This field cannot be left blank.";
-    window.GENERIC_INVALID_MESSAGE = "The information provided is invalid. Please review the field format and try again.";
-    var AUTOHIDE = Boolean(0);
-  </script>
-  <script>
-    // BL-702 (EU ePrivacy art. 5(3)): Brevo's script and Google reCAPTCHA load only when the
-    // visitor taps the button with a valid email; the note under the form says so, and the tap is
-    // the agreement. Nothing from Brevo or Google loads with the page. The first tap waits up to
-    // 15 s for both scripts, then submits again; if a script fails to load (an ad blocker, VPN or
-    // network filter) or is still missing, a plain message shows instead of Brevo's raw error page.
-    (function () {
-      var form = document.getElementById('sib-form');
-      var note = document.getElementById('FORM_load_error');
-      var btn = document.querySelector('button[form="sib-form"]');
-      var blocked = false, waiting = false, requested = false;
-      var AFTER = 'Sign-up didn’t go through: the form hadn’t finished loading. Try reloading the page. If that doesn’t work, an ad blocker, VPN or network filter may be blocking it. Turn it off, or switch to another browser or to mobile data.';
-      function ready() {
-        return typeof window.invisibleCaptchaCallback === 'function' &&
-          !!window.grecaptcha && typeof window.grecaptcha.execute === 'function';
-      }
-      function show(text, scroll) {
-        note.textContent = text;
-        note.hidden = false;
-        if (scroll) note.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      }
-      function loadScripts() {
-        if (requested) return;
-        requested = true;
-        ['https://sibforms.com/forms/end-form/build/main.js',
-         'https://www.google.com/recaptcha/api.js?hl=en'].forEach(function (src) {
-          var el = document.createElement('script');
-          el.src = src;
-          el.async = true;
-          el.onerror = function () { blocked = true; };
-          document.body.appendChild(el);
-        });
-      }
-      form.addEventListener('submit', function (e) {
-        if (ready()) { note.hidden = true; return; }
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        loadScripts();
-        if (blocked) { show(AFTER, true); return; }
-        if (waiting) return;
-        waiting = true;
-        btn.disabled = true;
-        var tries = 0;
-        var timer = setInterval(function () {
-          if (!ready() && !blocked && ++tries < 60) return;
-          clearInterval(timer);
-          waiting = false;
-          btn.disabled = false;
-          if (ready()) { note.hidden = true; btn.click(); }
-          else show(AFTER, true);
-        }, 250);
-      }, true);
-    }());
-  </script>
 
 </body>
 </html>
