@@ -485,8 +485,34 @@
         <h2>What You Gain and Lose</h2>
 
         <h3>Score</h3>
-        <p>Every battle can earn score, win or lose, and who you fight matters. Beat a bigger player and you score more. Beat a much smaller one and you score far less. In Star Thrown, taking on someone your own size or punching up pays more than bullying.</p>
-        <p>Note that value contributes to your overall score, so value lost also reduces your total score.</p>
+        <p>Nobody scores just for taking part, for winning, or for destroying ships. Score comes from asteroids in base fights and from a prize in outpost fights. Ships you lose always cost their value, and the same amount of score.</p>
+        <p><strong>Fleet-vs-fleet fights.</strong> You earn 0 score. This is by design. Ships you lose still cost you value and score.</p>
+        <p><strong>Attacking a base.</strong> For each asteroid you capture you earn 200 × a size multiplier, win or lose (a lost attack can still capture some, but a fleet that retreats captures none). The captured asteroids' own value also moves from the target to you, as value and as score.</p>
+        <p>The size multiplier compares the target's Stardom value with yours:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Target</th><th>Multiplier</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>26% or more bigger</td><td>5</td></tr>
+              <tr><td>18% to 26% bigger</td><td>4</td></tr>
+              <tr><td>8% to 18% bigger</td><td>3</td></tr>
+              <tr><td>Within 8% either way (an even fight)</td><td>2</td></tr>
+              <tr><td>You are 8% to 33% bigger</td><td>Falls from 2 to 0</td></tr>
+              <tr><td>You are 33% or more bigger</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>So a much bigger target pays 2.5 times the bonus score of an even fight. A target worth about 75% of your value or less pays no bonus score: you get only the captured asteroids' value.</p>
+        <p><strong>Defending a base.</strong> Defenders earn score for each asteroid they keep, win or lose, but only if the attacking fleets were worth at least half of the defending fleets at the start of the battle. "Kept" is not every asteroid you own. The attack puts some asteroids at risk (worked out like a capture, from the attacking fleets' starting value, and never more than 25% of your asteroids). Kept = at risk minus taken, so an attack that stays strong can take them all and leave nothing to pay for.</p>
+        <p>Each defending fleet earns: asteroids kept × (200 × its size multiplier + 200) × its share of all defending fleets' starting value. That includes allies' fleets stationed there and fleets that retreat. Here the size multiplier compares the attackers' average Stardom value with the defender's own, so defenders hit by a much bigger attacker earn more.</p>
+        <p><strong>Outposts.</strong> Each player's score change from one outpost fight is capped at +75,000. The cap is applied after your ship losses, so a big win can still land at the full +75,000. The change can be negative.</p>
+        <ul>
+          <li><strong>AI outpost:</strong> you earn score only if your side wins and your fleet does not retreat. The prize is 20% of the AI fleet's starting value, shared by the fleet value each player sent. Each player's share is capped at 14% of the AI fleet's value, so a single attacker gets at most 70% of the prize, and the rest is paid to nobody. A level bonus (10,000 at Level 1 up to 30,000 at Level 5) is added on top and shared the same way.</li>
+          <li><strong>Alliance-held outpost:</strong> both sides earn score, win or lose. Each side's prize is 20% of the smaller side's starting fleet value. Your pay = that prize × (your fleet value kept ÷ your side's starting fleet value). Ships destroyed or held by EMP are not kept; ships that retreat are. If the defenders have no fleets there (only the shield), nobody earns score.</li>
+        </ul>
+        <p><strong>More than one fleet.</strong> If you have more than one fleet in the same battle, of any type, your Battle Report panel adds up all of your fleets' score, value and asteroid changes.</p>
 
         <h3>Value</h3>
         <p>Asteroids and ships have a value and that will impact the value gained or lost in a battle. All ship losses decrease your Stardom's value. Asteroids gained or lost increase or decrease your Stardom's value.</p>
@@ -498,7 +524,7 @@
         <p>If your fleet has a Captain assigned, they gain experience from every battle — more for a win, less for a loss. Captains improve attack, dodge, and speed, so keeping them in action is worth it.</p>
 
         <h3>Asteroids (Base Attacks Only)</h3>
-        <p>When you attack another player's base, surviving attackers can capture some of the defender's asteroids regardless of who won the battle. Even a losing attack can strip asteroids from a base if you kept ships alive. Asteroids provide ongoing resource income, so this is one of the most strategically important outcomes in the game.</p>
+        <p>When you attack another player's base, surviving attackers can capture some of the defender's asteroids regardless of who won the battle. Even a losing attack can strip asteroids from a base if you still have ships fighting when the battle ends. A fleet that retreats captures none. Asteroids provide ongoing resource income, so this is one of the most strategically important outcomes in the game.</p>
         </section>
 
         <section class="guide-section">
@@ -534,7 +560,7 @@
               </tr>
               <tr>
                 <td><strong>Score preview in Battle Calculator?</strong></td>
-                <td>Yes</td>
+                <td>Yes (shows 0 score)</td>
                 <td>Yes</td>
               </tr>
             </tbody>
@@ -550,7 +576,7 @@
         <p>Outposts are fixed map locations that generate hourly score and resources for the alliance that owns them. You must be in an alliance to attack any outpost, including AI outposts. Taking one is a major strategic move.</p>
 
         <h3>Attacking an AI Outpost</h3>
-        <p>AI outposts are not owned by any player alliance. Tap the outpost, choose a fleet, and send it. Each attacker fights a separate wave of AI defenders. You capture the outpost when the AI runs out of defenders — either because they were defeated or retreated below their combat threshold. Winning attackers automatically become stationed defenders at the outpost if the outpost is captured by them.</p>
+        <p>AI outposts are not owned by any player alliance. Tap the outpost, choose a fleet, and send it. Each attack fights one fleet of AI defenders. In an alliance rally, all the rally's fleets fight that one AI fleet together and share the prize. You capture the outpost when the AI runs out of defenders — either because they were defeated or retreated below their combat threshold. Winning attackers automatically become stationed defenders at the outpost if the outpost is captured by them.</p>
 
         <h3>Attacking an Alliance-Owned Outpost</h3>
         <p>When another alliance owns an outpost, the same basic flow applies — but there are two important differences.</p>
@@ -563,7 +589,7 @@
         <!-- ── Combat Tips ── -->
         <h2>Combat Tips</h2>
         <p><strong>Coordinate base attacks with alliance members.</strong> Time your fleets to land together. The battle happens when the first fleet sent arrives, and any fleet that lands up to 15 seconds before that joins it. A fleet that lands after that moment starts a new battle. Team up to take on a stronger opponent. Attack multiple players at once to overwhelm the alliance's defenses. Or send multiple attack waves at players.</p>
-        <p><strong>Take the underdog bonus seriously.</strong> A smaller, well-composed fleet punching up earns more score than a dominant fleet punching down. Quality over quantity can pay off.</p>
+        <p><strong>Take the underdog bonus seriously.</strong> In a base attack, a target Stardom 26% or more bigger than yours pays a ×5 multiplier per captured asteroid, 2.5 times an even fight. A target worth about 75% of your value or less pays no bonus, only the captured asteroids' own value.</p>
         <p><strong>Use EMP ships carefully.</strong> They are powerful against ships, but useless against outpost shields. Always check whether you are facing a shielded outpost before committing an EMP-heavy fleet.</p>
         <p><strong>Watch your recovery timers.</strong> A fleet that retreated cannot move for a long time. Avoid throwing fleets recklessly at targets you cannot reasonably defeat — a retreated fleet is a fleet your alliance cannot use when it matters.</p>
         </section>

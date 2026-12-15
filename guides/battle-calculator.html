@@ -525,7 +525,7 @@
             <tbody>
               <tr><td><strong>Ships</strong></td><td>Ships projected to be destroyed. Negative = ships lost (shown in red).</td></tr>
               <tr><td><strong>Value</strong></td><td>Projected value of this participant's ships that would be destroyed, shown in red as a negative (0 if none). It never shows a gain.</td></tr>
-              <tr><td><strong>Score</strong></td><td>Projected score change for this participant. Populated for all fight types.</td></tr>
+              <tr><td><strong>Score</strong></td><td>Projected score for this participant, before its ship losses (the losses show in <strong>Value</strong>). In a base attack it also leaves out the captured asteroids' own value, which the attacker gains and the target loses as score. Base attacks and outposts show a score. Fleet-vs-fleet shows 0 by design. At an outpost the preview already applies each player's +75,000 cap, so <strong>Score</strong> plus <strong>Value</strong>, added up over all of your fleets in the fight, is your expected score change, never more than +75,000.</td></tr>
               <tr><td><strong>Roids</strong></td><td>Asteroids captured or lost. Base attacks only — shows — for fleet-vs-fleet and outpost combat.</td></tr>
             </tbody>
           </table>
