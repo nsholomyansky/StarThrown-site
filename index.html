@@ -1196,8 +1196,8 @@
           <p class="store-news"><span class="store-live">Out now</span> <span class="store-platforms">on iPhone and Android.</span></p>
           <p class="store-since">In stores since <b>Dec 17 &middot; 12 PM EST</b></p>
           <div class="store-row">
-            <a class="gold-btn store-btn" href="https://apps.apple.com/app/id6781040218" target="_blank" rel="noopener">Download from the App Store</a>
-            <a class="gold-btn store-btn" href="https://play.google.com/store/apps/details?id=com.starthrown&amp;referrer=utm_source%3Dstarthrown%26utm_medium%3Dweb%26utm_campaign%3Dlaunch-2026%26utm_content%3Dhome" target="_blank" rel="noopener">Download from Google Play</a>
+            <a class="store-badge" href="https://apps.apple.com/app/id6781040218" target="_blank" rel="noopener"><img src="/img/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+            <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.starthrown&amp;referrer=utm_source%3Dstarthrown%26utm_medium%3Dweb%26utm_campaign%3Dlaunch-2026%26utm_content%3Dhome" target="_blank" rel="noopener"><img src="/img/badges/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
           </div>
           <div class="store-when">
             <p class="store-label">First round starts</p>
@@ -1330,7 +1330,7 @@
           });
           // Get Star Thrown: back up to the store block, focus on the first store button
           document.getElementById('get-up').addEventListener('click', function (e) {
-            var signup = document.getElementById('signup'), first = signup && signup.querySelector('.store-btn');
+            var signup = document.getElementById('signup'), first = signup && signup.querySelector('.store-badge');
             if (!signup) return;
             e.preventDefault();
             var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1360,7 +1360,7 @@
       <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener" class="studio-link">Instagram</a>
       <a href="mailto:press@boundlessalchemy.io" class="studio-link">Press: press@boundlessalchemy.io</a>
     </nav>
-    <p class="footer-press">Apple, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Google Play is a trademark of Google LLC. Android is a trademark of Google LLC.</p>
+    <p class="footer-press">Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Google Play and the Google Play logo are trademarks of Google LLC. Android is a trademark of Google LLC.</p>
   </footer>
 
   <script>

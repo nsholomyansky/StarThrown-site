@@ -6,8 +6,8 @@
    Only one big date is ever on screen, so nothing needs reading closely. From 2026-12-19T17:00Z the inline
    script hides the panel and the block ends on the buttons.
    Markup: .store-block > p.store-news (span.store-live + span.store-platforms) + p.store-since
-           + .store-row (two a.gold-btn.store-btn) + .store-when (p.store-label + p.store-date) + the hide script.
-   Badge swap: put the official badge <img> inside each a.store-btn and restyle .store-btn here only. */
+           + .store-row (two a.store-badge) + .store-when (p.store-label + p.store-date) + the hide script.
+   Badges: a.store-badge > img, files in /img/badges/. */
 .store-block { width: 100%; text-align: center; }
 
 /* 1. The news */
@@ -60,28 +60,15 @@
 }
 .store-since b { font-weight: 700; color: #f0cf86; white-space: nowrap; }
 
-/* 2. The buttons (unchanged from v3) */
-.store-block .store-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.store-block .store-btn {
-  flex: 1 1 250px;
-  max-width: 300px;
-  display: inline-block;
-  text-align: center;
-  white-space: nowrap;
-  background: linear-gradient(135deg, #8a6010 0%, #f0c060 100%);
-  color: #05080f;
-  border-radius: 6px;
-  padding: 0.8rem 1.2rem;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.4;
-  text-decoration: none;
-  transition: opacity 0.2s, box-shadow 0.2s;
-}
-.store-block .store-btn:hover { opacity: 0.9; box-shadow: 0 0 16px rgba(240, 192, 96, 0.45); }
-.store-block .store-btn:focus-visible { outline: 2px solid #4f8fff; outline-offset: 2px; }
+/* 2. The official store badges (owner accepted both stores' badge terms 2026-12-14). Unmodified artwork; the
+   Google PNG has only its transparent margin trimmed. Visible heights match (Apple min 40 px, Google min 28 px);
+   the gap keeps a quarter-height clear space between them. App Store first. */
+.store-block .store-row { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.store-badge { display: inline-block; line-height: 0; border-radius: 8px; transition: filter 0.2s; }
+.store-badge img { display: block; height: 52px; width: auto; }
+.store-badge:hover { filter: drop-shadow(0 0 10px rgba(240, 192, 96, 0.45)); }
+.store-badge:focus-visible { outline: 2px solid #4f8fff; outline-offset: 3px; }
+@media (max-width: 400px) { .store-badge img { height: 44px; } }
 
 /* 3. The first-round panel: see-through glass, gold rim, label and date read as one unit */
 .store-when {
