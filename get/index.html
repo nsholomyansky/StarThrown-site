@@ -11,9 +11,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://starthrown.com/get/" />
   <meta property="og:title" content="Star Thrown" />
+  <meta property="og:image" content="https://starthrown.com/share-card-launch.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="Star Thrown" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Star Thrown" />
+  <meta name="twitter:image" content="https://starthrown.com/share-card-launch.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/fonts/fonts.css" />
@@ -66,16 +70,6 @@
       <img class="fleet" src="/img/hero-fleet.webp" alt="" width="180" height="139" />
     </div>
     <a class="badge" href="https://apps.apple.com/app/id6781040218"><img src="/img/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a>
-    <script>
-      // Korean ads link to /get/?l=ko: same page, Apple's Korean badge.
-      if (new URLSearchParams(location.search).get('l') === 'ko') {
-        var b = document.querySelector('.badge img');
-        b.src = '/img/badges/app-store-badge-ko.svg';
-        b.alt = 'App Store에서 다운로드 하기';
-        b.width = 130;
-        b.parentNode.lang = 'ko';
-      }
-    </script>
     <footer>
       <nav aria-label="Footer">
         <a href="/privacy">Privacy Policy</a>
@@ -83,7 +77,6 @@
         <a href="/ko/privacy" lang="ko">개인정보 처리방침(한국)</a>
         <a href="/support#jugendschutz" lang="de">Jugendschutz</a>
       </nav>
-      <p>18+ &middot; In-game purchases (includes random items)</p>
       <p>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
     </footer>
   </main>
