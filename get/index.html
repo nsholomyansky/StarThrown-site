@@ -70,6 +70,16 @@
       <img class="fleet" src="/img/hero-fleet.webp" alt="" width="180" height="139" />
     </div>
     <a class="badge" href="https://apps.apple.com/app/id6781040218"><img src="/img/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a>
+    <script>
+      // Korean ads link to /get/?l=ko: same page, Apple's Korean badge.
+      if (new URLSearchParams(location.search).get('l') === 'ko') {
+        var b = document.querySelector('.badge img');
+        b.src = '/img/badges/app-store-badge-ko.svg';
+        b.alt = 'App Store에서 다운로드 하기';
+        b.width = 130;
+        b.parentNode.lang = 'ko';
+      }
+    </script>
     <footer>
       <nav aria-label="Footer">
         <a href="/privacy">Privacy Policy</a>
