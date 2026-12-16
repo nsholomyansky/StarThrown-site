@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Download page for the Instagram bio link (Marketing s27, 2026-12-16): /get/ with both store badges.
+       No forwarding, no tracking. Links stay in the same tab so they open inside Instagram's browser. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Star Thrown</title>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://starthrown.com/download" />
+  <meta property="og:title" content="Star Thrown" />
+  <meta property="og:image" content="https://starthrown.com/share-card-launch.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Star Thrown" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Star Thrown" />
+  <meta name="twitter:image" content="https://starthrown.com/share-card-launch.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #05080f url(/img/hero-sky-phone.webp) center / cover no-repeat;
+      color: #d8e4f5;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* One screen: the Earth takes whatever height is left over, so nothing needs a scroll. */
+    .screen {
+      min-height: 100vh;
+      height: 100vh;
+      min-height: 100svh;
+      height: 100svh;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 2.5svh 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo { display: block; width: auto; height: 23svh; max-height: 220px; max-width: 82%; object-fit: contain; flex: none; }
+
+    .art { position: relative; flex: 1 1 0; min-height: 0; max-height: 400px; aspect-ratio: 1; margin: auto 0; max-width: 100%; }
+    .art .earth { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .art .fleet { position: absolute; width: 34%; height: auto; right: -9%; top: 5%; }
+
+    /* Both badges share one height: the widest that fits side by side (Apple's art is 3:1, Google's 3.36:1). */
+    .badges { display: flex; justify-content: center; gap: 12px; flex: none; margin: 2svh 0 3svh; }
+    .badge { display: block; line-height: 0; border-radius: 9px; }
+    .badge img { display: block; height: clamp(40px, calc((100vw - 44px) / 6.36), 64px); width: auto; }
+    .badge:focus-visible { outline: 2px solid #4f8fff; outline-offset: 4px; }
+
+    footer { flex: none; width: 100%; text-align: center; font-size: 11px; line-height: 1.4; color: #8398b8; }
+    footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+    footer a { color: #a9bad4; text-decoration: none; padding: 5px 0; }
+    footer a:hover { color: #ffffff; }
+    footer p { font-size: 10px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <img class="logo" src="/img/logo.webp" alt="Star Thrown" width="760" height="491" />
+    <div class="art" aria-hidden="true">
+      <img class="earth" src="/img/ai-earth.webp" alt="" width="680" height="680" />
+      <img class="fleet" src="/img/hero-fleet.webp" alt="" width="180" height="139" />
+    </div>
+    <div class="badges">
+      <a class="badge" href="https://apps.apple.com/app/id6781040218"><img src="/img/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.starthrown&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dlaunch-2026%26utm_content%3Dbio"><img src="/img/badges/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" /></a>
+    </div>
+    <footer>
+      <nav aria-label="Footer">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/ko/privacy" lang="ko">개인정보 처리방침(한국)</a>
+        <a href="/support#jugendschutz" lang="de">Jugendschutz</a>
+      </nav>
+      <p>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </footer>
+  </main>
+</body>
+</html>
