@@ -80,12 +80,12 @@
       // Ad links carry ?c=<ad name>, e.g. ?c=us-narrow-iphone. It names the ad, never the person, and only goes into the
       // store links, so the stores can count downloads per ad. Nothing is stored, nothing is sent, anything else is ignored.
       (function () {
-        var PT = '';  // App Store Connect provider number. While it is empty, the App Store link stays as written.
+        var PT = '128992206';  // App Store Connect provider number, from the campaign link Apple generated.
         var c = new URLSearchParams(location.search).get('c') || '';
         if (!/^[a-z0-9-]{1,30}$/.test(c)) c = '';
         var apple = document.querySelector('a[href^="https://apps.apple.com/"]');
         var play = document.querySelector('a[href^="https://play.google.com/"]');
-        if (apple && PT) apple.href += '?pt=' + PT + '&ct=' + (c || 'bio') + '&mt=8';
+        if (apple) apple.href = 'https://apps.apple.com/app/apple-store/id6781040218?pt=' + PT + '&ct=' + (c || 'bio') + '&mt=8';
         if (play && c) play.href = 'https://play.google.com/store/apps/details?id=com.starthrown&referrer=' +
           encodeURIComponent('utm_source=meta&utm_medium=paid&utm_campaign=' + c);
       })();
