@@ -57,6 +57,8 @@
     .badge { display: block; line-height: 0; border-radius: 9px; }
     .badge img { display: block; height: clamp(40px, calc((100vw - 44px) / 6.36), 64px); width: auto; }
     .badge:focus-visible { outline: 2px solid #4f8fff; outline-offset: 4px; }
+    /* French badges (?l=fr) are wider: Apple's 3.16:1 plus Google's 3.37:1. */
+    html[lang="fr"] .badge img { height: clamp(40px, calc((100vw - 44px) / 6.53), 64px); }
 
     footer { flex: none; width: 100%; text-align: center; font-size: 11px; line-height: 1.4; color: #8398b8; }
     footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
@@ -100,6 +102,23 @@
       <p>18+ &middot; In-game purchases (includes random items)</p>
       <p>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Google Play and the Google Play logo are trademarks of Google LLC.</p>
     </footer>
+    <script>
+      // Quebec ads link to /download?l=fr: the page in French, as Quebec requires, with both stores' French badges.
+      // With scripts off the page stays as written.
+      if (new URLSearchParams(location.search).get('l') === 'fr') {
+        (function () {
+          document.documentElement.lang = 'fr';
+          var b = document.querySelectorAll('.badge img');
+          b[0].src = '/img/badges/app-store-badge-fr.svg'; b[0].alt = "Télécharger dans l'App Store"; b[0].width = 127;
+          b[1].src = '/img/badges/google-play-badge-fr.png'; b[1].alt = 'Disponible sur Google Play'; b[1].width = 646; b[1].height = 192;
+          var a = document.querySelectorAll('footer nav a'), p = document.querySelectorAll('footer p');
+          a[0].href = '/fr/privacy'; a[0].textContent = 'Politique de confidentialité';
+          a[1].href = '/fr/terms'; a[1].textContent = "Conditions d'utilisation";
+          p[0].textContent = '18+ · Achats intégrés (comprend des objets aléatoires)';
+          p[1].textContent = "Apple, le logo Apple, iPhone et App Store sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays et régions. Google Play et le logo Google Play sont des marques de Google LLC.";
+        })();
+      }
+    </script>
   </main>
 </body>
 </html>

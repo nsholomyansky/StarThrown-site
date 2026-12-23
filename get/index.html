@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- App Store page for the iPhone ads (Marketing s27, 2026-12-15). No words on purpose: English and Korean ads share it.
+  <!-- App Store page for the iPhone ads (Marketing s27, 2026-12-15). No words on purpose: English and Korean ads share it; ?l=fr turns it French.
        No forwarding of any kind (Meta refuses pages that forward to a store). No cookies, storage or requests;
        ?c= names the ad in the store link (see the script). -->
   <meta charset="UTF-8" />
@@ -72,16 +72,6 @@
     </div>
     <a class="badge" href="https://apps.apple.com/app/id6781040218"><img src="/img/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a>
     <script>
-      // Korean ads link to /get/?l=ko: same page, Apple's Korean badge.
-      if (new URLSearchParams(location.search).get('l') === 'ko') {
-        var b = document.querySelector('.badge img');
-        b.src = '/img/badges/app-store-badge-ko.svg';
-        b.alt = 'App Store에서 다운로드 하기';
-        b.width = 130;
-        b.parentNode.lang = 'ko';
-      }
-    </script>
-    <script>
       // Ad links carry ?c=<ad name>, e.g. ?c=us-narrow-iphone. It names the ad, never the person, and only goes into the
       // store links, so the stores can count downloads per ad. Nothing is stored, nothing is sent, anything else is ignored.
       (function () {
@@ -105,6 +95,31 @@
       <p>18+ &middot; In-game purchases (includes random items)</p>
       <p>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
     </footer>
+    <script>
+      // Korean ads link to /get/?l=ko: Apple's Korean badge. Quebec ads link to /get/?l=fr: the page in French, as Quebec
+      // requires, with Apple's French badge. With scripts off the page stays as written.
+      (function () {
+        var l = new URLSearchParams(location.search).get('l');
+        var b = document.querySelector('.badge img');
+        if (l === 'ko') {
+          b.src = '/img/badges/app-store-badge-ko.svg';
+          b.alt = 'App Store에서 다운로드 하기';
+          b.width = 130;
+          b.parentNode.lang = 'ko';
+        }
+        if (l === 'fr') {
+          document.documentElement.lang = 'fr';
+          b.src = '/img/badges/app-store-badge-fr.svg';
+          b.alt = "Télécharger dans l'App Store";
+          b.width = 127;
+          var a = document.querySelectorAll('footer nav a'), p = document.querySelectorAll('footer p');
+          a[0].href = '/fr/privacy'; a[0].textContent = 'Politique de confidentialité';
+          a[1].href = '/fr/terms'; a[1].textContent = "Conditions d'utilisation";
+          p[0].textContent = '18+ · Achats intégrés (comprend des objets aléatoires)';
+          p[1].textContent = "Apple, le logo Apple, iPhone et App Store sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays et régions.";
+        }
+      })();
+    </script>
   </main>
 </body>
 </html>
