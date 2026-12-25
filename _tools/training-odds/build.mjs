@@ -27,7 +27,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   SITE_ROOT, loadConfig, parseArgs, loadDocument, normalizeDocument, loadLocales,
-  pagePath, pageFile, statusText, fmt, esc, plural, changedRows,
+  pagePath, pageFile, termsPath, statusText, fmt, esc, plural, changedRows,
 } from './lib.mjs';
 
 const CSS = `
@@ -784,7 +784,7 @@ ${galaxies.map(g => renderGalaxy(g, t, f)).join('\n\n')}
     <p class="studio-credit">${fmt(t['footer.creditHtml'], { studio })}</p>
     <nav class="footer-links" aria-label="${esc(t['footer.label'])}">
       <a href="/privacy" class="studio-link">${esc(t['footer.privacy'])}</a>
-      <a href="/terms" class="studio-link">${esc(t['footer.terms'])}</a>
+      <a href="${termsPath(cfg, locale)}" class="studio-link">${esc(t['footer.terms'])}</a>
       <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener" class="studio-link">${esc(t['footer.discord'])}</a>
       <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener" class="studio-link">Instagram</a>
       <a href="mailto:press@boundlessalchemy.io" class="studio-link">${fmt(esc(t['footer.press']), { email: 'press@boundlessalchemy.io' })}</a>

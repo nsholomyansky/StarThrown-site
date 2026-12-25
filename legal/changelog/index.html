@@ -120,16 +120,15 @@
     .entry ul li {
       font-size: 0.9rem;
       color: var(--text);
-      padding: 0.3rem 0;
-      display: flex;
-      align-items: baseline;
-      gap: 0.6rem;
+      padding: 0.3rem 0 0.3rem 1.5rem;
+      position: relative;
     }
 
     .entry ul li::before {
       content: '—';
       color: var(--text-muted);
-      flex-shrink: 0;
+      position: absolute;
+      left: 0;
     }
 
     .entry ul li a {
@@ -186,6 +185,16 @@
     </div>
 
     <!-- ── Entries (newest first) ──────────────────────────────── -->
+
+    <div class="entry">
+      <div class="entry-date">December 25, 2026</div>
+      <div class="entry-version">v1.24 &mdash; Terms of Service: Spanish and German <span class="tag">New</span></div>
+      <ul>
+        <li>
+          <a href="/terms">Terms of Service</a>: now also in <a href="/es/terms">Spanish</a> and <a href="/de/terms">German</a>. A translation only: the Terms themselves are unchanged, and the English version prevails where the law allows.
+        </li>
+      </ul>
+    </div>
 
     <div class="entry">
       <div class="entry-date">December 23, 2026</div>

@@ -248,6 +248,16 @@ test('every locale page is built and none leaks a {placeholder}', () => {
 // Failure handling
 // ---------------------------------------------------------------------------
 
+test('the footer links the Terms in the page\'s own language where the site has them, else English', () => {
+  const b = build(DEV_FIXTURE);
+  const site = join(TOOL, '..', '..');
+  for (const loc of CONFIG.locales) {
+    const translated = existsSync(join(site, loc, 'terms.html'));
+    assert.equal(CONFIG.termsLocales.includes(loc), translated, `termsLocales and ${loc}/terms.html agree`);
+    assert.ok(b.page(loc).includes(`<a href="${translated ? `/${loc}` : ''}/terms" class="studio-link">`), loc);
+  }
+});
+
 test('an empty document writes nothing (a fault never blanks the page)', () => {
   const b = build(writeDoc({}));
   assert.equal(b.code, 1);

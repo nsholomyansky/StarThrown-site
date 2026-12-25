@@ -64,7 +64,7 @@ worse than an hour-old page. The daily check compares the pointer and the block 
 
 | File | What it is |
 |---|---|
-| `config.json` | `databaseHost` (the database of the players the page discloses to: **staging during the beta**, production from launch; every run fails if it is unset), `devDatabaseHost` (previews only), page file name, site URL, locales |
+| `config.json` | `databaseHost` (the database of the players the page discloses to: **staging during the beta**, production from launch; every run fails if it is unset), `devDatabaseHost` (previews only), page file name, site URL, locales, `termsLocales` (the languages with their own Terms page; the footer links it) |
 | `i18n/<locale>.json` | Every word on the page. `en.json` is the reference: other locales must have every key it has |
 | `lib.mjs` | Shared plumbing: reading the config, the document and the strings, and validating the document |
 | `build.mjs` | Renders the pages |

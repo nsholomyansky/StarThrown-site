@@ -412,6 +412,11 @@ export function pageFile(root, cfg, locale) {
   return locale === cfg.defaultLocale ? join(root, cfg.pageFile) : join(root, locale, cfg.pageFile);
 }
 
+// The Terms in the page's own language, where the site has them (config termsLocales).
+export function termsPath(cfg, locale) {
+  return cfg.termsLocales.includes(locale) ? `/${locale}/terms` : '/terms';
+}
+
 // The three known statuses are translated; anything else prints verbatim.
 export function statusText(t, status) {
   const k = `status.${status}`;

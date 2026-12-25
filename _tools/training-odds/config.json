@@ -8,6 +8,7 @@
   "pageFile": "training-odds.html",
   "defaultLocale": "en",
   "locales": ["en", "es", "ja", "ko", "de", "fr", "tr"],
+  "termsLocales": ["es", "de", "fr"],
   "localeNames": {
     "en": "English",
     "es": "Español",
