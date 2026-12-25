@@ -1,124 +1,568 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Download page for the Instagram bio link (Marketing s27, 2026-12-16): /get/ with both store badges.
-       No forwarding. No cookies, storage or requests; ?c= names the ad in the store links (see the script).
-       Links stay in the same tab so they open inside Instagram's browser. -->
+  <!-- starthrown.com/download: the main page in the reader's language, for ad links. Built by Marketing from the main page;
+       to change the words, change their source and build again. No cookies, storage or requests; ?c= names the ad in the store links. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>Star Thrown</title>
+  <meta name="description" content="Star Thrown is a massively multiplayer strategy game set in Space, out now on iPhone and Android. Scan a rival, see the projected result, then strike, and fight with your alliance for Earth." />
+  <title>Star Thrown — AI took Earth. Humans want it back.</title>
 
+  <script>
+    // The language of this page. Ad links carry ?c=<ad name>, and its first letters are the country: es- cl- ar- mx- Spanish, de- at- German,
+    // fr- qc- French, anything else English. ?l=es|de|fr|en says it outright and wins. Nothing is stored, nothing is sent.
+    var ST = (function () {
+      var q = new URLSearchParams(location.search), c = q.get('c') || '', l = q.get('l') || '';
+      if (!/^[a-z0-9-]{1,30}$/.test(c)) c = '';
+      var land = (/^([a-z]{2})-/.exec(c) || [])[1] || '';
+      var by = { es: 'es', cl: 'es', ar: 'es', mx: 'es', de: 'de', at: 'de', fr: 'fr', qc: 'fr' };
+      var lang = /^(en|es|de|fr)$/.test(l) ? l : by[land] || 'en';
+      document.documentElement.lang = lang;
+      if (lang !== 'en') {
+        document.documentElement.className = 'wait';
+        setTimeout(function () { document.documentElement.className = ''; }, 1500);  // whatever happens, the page never stays hidden
+      }
+      return { c: c, l: l, land: land, lang: lang };
+    })();
+  </script>
+
+  <!-- Open Graph / link preview: English in every language, because the apps that draw previews do not run scripts -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://starthrown.com/download" />
-  <meta property="og:title" content="Star Thrown" />
+  <meta property="og:title" content="Star Thrown — AI took Earth. Humans want it back." />
+  <meta property="og:description" content="A massively multiplayer strategy game set in Space, built by one person. Out now on iPhone and Android." />
   <meta property="og:image" content="https://starthrown.com/share-card-launch.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Star Thrown: AI took Earth. Humans want it back. A human fleet closes on an Earth held by AI." />
   <meta property="og:site_name" content="Star Thrown" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Star Thrown" />
+  <meta name="twitter:title" content="Star Thrown — AI took Earth. Humans want it back." />
+  <meta name="twitter:description" content="A massively multiplayer strategy game set in Space, built by one person. Out now on iPhone and Android." />
   <meta name="twitter:image" content="https://starthrown.com/share-card-launch.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/store-block.css" />
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #05080f; --bg-mid: #080d1a; --accent: #4f8fff; --accent-dim: #1a3a72; --glow: rgba(79, 143, 255, 0.18); --gold: #f0c060; --gold-dim: rgba(240, 192, 96, 0.12); --text: #d8e4f5; --text-muted: #6b84a8; --white: #ffffff; }
+html, body { height: 100%; }
+body { background-color: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 400; line-height: 1.6; overflow-x: hidden; }
+#starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1.5rem 2.5rem; }
+.page::before { content: ''; position: fixed; top: -20vh; left: 50%; transform: translateX(-50%); width: 900px; height: 600px; background: radial-gradient(ellipse at center, rgba(40, 80, 180, 0.22) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+main { position: relative; z-index: 1; max-width: 900px; width: 100%; text-align: center; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.age-notice { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 1rem; }
+footer { position: relative; z-index: 1; text-align: center; padding: 0.9rem 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); width: 100%; }
+.studio-link { color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+.studio-link:hover { color: rgba(255,255,255,0.6); }
+.footer-press { font-size: 0.75rem; letter-spacing: 0.05em; color: var(--text-muted); opacity: 0.75; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; font-size: 0.75rem; letter-spacing: 0.05em; margin: 0.45rem 0 0.35rem; }
+.studio-credit { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+.studio-credit span { color: rgba(255,255,255,0.3); }
+.eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+.site-menu { position: absolute; top: 1.1rem; right: 1.25rem; z-index: 5; }
+.menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 40px; height: 40px; padding: 0 10px; background: rgba(8, 13, 26, 0.7); border: 1px solid rgba(240,192,96,0.35); border-radius: 8px; cursor: pointer; }
+.menu-toggle span { display: block; width: 100%; height: 2px; background: var(--gold); border-radius: 1px; transition: transform 0.2s, opacity 0.2s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.menu-toggle:focus-visible, .menu-panel a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu-panel { position: absolute; top: calc(100% + 0.5rem); right: 0; min-width: 180px; padding: 0.4rem; background: linear-gradient(135deg, rgba(14,20,36,0.97) 0%, rgba(20,24,34,0.97) 100%); border: 1px solid rgba(240,192,96,0.35); border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 24px rgba(240,192,96,0.08); text-align: left; }
+.menu-panel[hidden] { display: none; }
+.menu-panel a { display: block; padding: 0.65rem 0.9rem; font-family: 'Orbitron', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); text-decoration: none; border-radius: 8px; }
+.menu-panel a:hover { background: rgba(240,192,96,0.1); }
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span { transition: none; }
+}
+.hero { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; overflow: hidden; text-align: center; }
+.hero-bg { position: absolute; inset: 0; background: url(/img/hero-sky-phone.webp) center / cover; -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); }
+.hero-logo { position: relative; flex: none; width: min(330px, 85vw); height: auto; margin-top: 16px; filter: drop-shadow(0 4px 18px rgba(0,0,0,0.85)); }
+.hero-earth { position: relative; flex: none; width: 100%; display: flex; align-items: center; justify-content: center; }
+.earth-wrap { --earth: clamp(150px, calc((100svh - 540px) * 1.136), 310px); position: relative; width: var(--earth); margin: calc(var(--earth) * -0.06) 0; aspect-ratio: 1 / 1; }
+.earth-wrap::before { content: ''; position: absolute; inset: -26%; background: radial-gradient(circle closest-side, rgba(255,40,30,0.45) 0%, rgba(160,0,20,0.25) 54%, transparent 88%); }
+.earth-wrap img { position: relative; display: block; width: 100%; height: 100%; }
+.hook { position: relative; flex: none; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: min(24.5px, 6.2vw); line-height: 1.08; text-transform: uppercase; color: var(--white); text-shadow: 0 2px 10px rgba(0,0,0,0.8); white-space: nowrap; margin-bottom: 28px; }
+.hook-gold { display: block; background: linear-gradient(180deg, #fff4cf 0%, #f0cf86 35%, #c89239 60%, #8a5a1a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.6)) drop-shadow(0 0 14px rgba(227,184,115,0.35)); }
+.hero-strip { position: relative; flex: none; width: 100%; padding: 4px 22px 44px; scroll-margin-top: 0; }
+.strip-inner { max-width: 560px; margin: 0 auto; }
+.ig-line { font-size: 14px; font-weight: 500; color: #b9c8e2; margin-top: 12px; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
+.ig-line a { color: #7fd8ff; font-weight: 600; text-decoration: none; }
+.ig-line a:hover { text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 768px) {
+  .hero-bg { background-image: url(/img/hero-sky-desktop.webp); }
+}
+@media (min-width: 700px) {
+  .hero-logo { width: 360px; margin-top: 22px; }
+  .earth-wrap { --earth: 340px; }
+  .hook { font-size: 30px; }
+}
+.ig-line a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.takeback { flex: none; width: min(1180px, calc(100vw - 48px)); margin: 1.75rem 0 2.5rem; text-align: center; }
+.tb-heading { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: min(26px, 5.7vw); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; background: linear-gradient(180deg, #fff4cf 0%, #f0cf86 35%, #c89239 62%, #8a5a1a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(240,192,96,0.35)); margin-bottom: 1.4rem; }
+.tb-row { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; text-align: left; }
+.tb-card { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; border: 1px solid rgba(79,143,255,0.22); background: linear-gradient(160deg, rgba(255,255,255,0.035), rgba(79,143,255,0.06)); }
+.tb-art { position: relative; aspect-ratio: 7 / 5; background: #070c18; }
+.tb-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tb-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(10,14,26,0.9); box-shadow: 0 0 10px rgba(240,192,96,0.45); color: var(--gold); font: 700 12px 'Orbitron', sans-serif; }
+.tb-art .tb-num { position: absolute; left: 12px; top: 12px; }
+.tb-body { padding: 14px 16px 18px; }
+.tb-title { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font: 700 12.5px 'Orbitron', sans-serif; letter-spacing: 0.03em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.tb-title .tb-num { display: none; }
+.tb-body p { font-size: 14px; font-weight: 300; line-height: 1.55; color: var(--text); }
+.tb-dots, .tb-swipe { display: none; }
+@media (max-width: 1099px) {
+  .tb-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+  .takeback { width: 100%; --edge: 24px; }
+  .tb-row { display: flex; gap: 12px; margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--edge); scrollbar-width: none; }
+  .tb-row::-webkit-scrollbar { display: none; }
+  .tb-card { flex: 0 0 min(300px, 80vw); scroll-snap-align: start; }
+  .tb-art .tb-num { display: none; }
+  .tb-title { font-size: min(13px, 3.45vw); }
+  .tb-title .tb-num { display: inline-flex; }
+  .tb-dots { display: flex; gap: 6px; justify-content: center; margin-top: 16px; }
+  .tb-dots i { width: 8px; height: 8px; border-radius: 4px; background: #2c3b58; transition: width 0.2s, background 0.2s; }
+  .tb-dots i.on { width: 22px; background: var(--gold); }
+  .tb-swipe { display: block; font-size: 12px; font-weight: 500; color: #6b84a8; margin-top: 8px; }
+}
+@media (max-width: 480px) {
+  .takeback { --edge: 16px; }
+}
+.battles { flex: none; width: min(1180px, calc(100vw - 48px)); margin: 0.5rem 0 2.75rem; text-align: center; }
+.bt-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; text-align: left; }
+.bt-step { position: relative; }
+.bt-art { position: relative; border-radius: 12px; background: #070c18; box-shadow: 0 0 0 1px rgba(240,192,96,0.45), 0 0 24px rgba(240,192,96,0.12), 0 12px 30px rgba(0,0,0,0.5); }
+.bt-art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+.bt-step + .bt-step .bt-art::before { content: ''; position: absolute; left: -26px; top: 50%; width: 11px; height: 11px; border-top: 3px solid var(--gold); border-right: 3px solid var(--gold); transform: translateY(-50%) rotate(45deg); filter: drop-shadow(0 0 6px rgba(240,192,96,0.7)); }
+.bt-title { display: flex; align-items: center; gap: 10px; margin: 16px 0 8px; font: 800 17px 'Orbitron', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.battles p { font-size: 15px; font-weight: 300; line-height: 1.55; color: var(--text); }
+.bt-rule { display: grid; grid-template-columns: 40% 1fr; margin-top: 40px; text-align: left; border-radius: 16px; border: 1px solid rgba(240,192,96,0.45); overflow: hidden; background: linear-gradient(120deg, rgba(240,192,96,0.10), rgba(79,143,255,0.06) 60%, rgba(8,12,24,0.6)); box-shadow: 0 0 30px rgba(240,192,96,0.10); }
+.bt-rule-art img { display: block; width: 100%; height: 100%; aspect-ratio: 46 / 25; object-fit: cover; }
+.bt-rule-body { align-self: center; padding: 30px 40px; }
+.bt-rule-body .bt-title { margin-top: 0; margin-bottom: 12px; font-size: 21px; }
+.bt-rule-body p { font-size: 16.5px; }
+@media (max-width: 1099px) {
+  .bt-rule-body { padding: 24px 28px; }
+  .bt-rule-body .bt-title { font-size: 17px; }
+  .bt-rule-body p { font-size: 15px; }
+}
+@media (max-width: 899px) {
+  .battles { width: min(560px, 100%); }
+  .bt-steps { display: block; }
+  .bt-step { display: flex; flex-direction: column; padding-left: 40px; margin-bottom: 24px; }
+  .bt-step > .tb-num { position: absolute; left: 0; top: 0; z-index: 1; width: 28px; height: 28px; font-size: 13px; }
+  .bt-step::after { content: ''; position: absolute; left: 13px; top: 28px; bottom: -24px; width: 2px; background: linear-gradient(180deg, var(--gold), rgba(240,192,96,0.35)); }
+  .bt-step:last-child::after { bottom: 0; background: linear-gradient(180deg, rgba(240,192,96,0.35), transparent); }
+  .bt-step + .bt-step .bt-art::before { display: none; }
+  .bt-title { margin: 4px 0 10px; }
+  .bt-step .bt-title { order: -1; min-height: 28px; margin: 0 0 10px; }
+  .battles p { margin-top: 10px; }
+  .bt-rule { display: block; margin-top: 8px; }
+  .bt-rule-body { padding: 16px 18px 20px; }
+  .bt-rule-body .bt-title { font-size: min(14.5px, 3.75vw); margin-bottom: 8px; }
+  .bt-rule-body p { font-size: 15px; margin-top: 0; }
+}
+@media (min-width: 900px) {
+  .bt-step > .tb-num { display: none; }
+}
+@media (min-width: 900px) {
+  .bt-title .tb-num { display: inline-flex; }
+}
+@media (max-width: 899px) {
+  .bt-title .tb-num { display: none; }
+}
+.founder { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 560px; margin: 0 0 2rem; padding: 1.75rem 1.5rem 1.5rem; text-align: center; border-radius: 16px; background: radial-gradient(ellipse at 50% 20%, rgba(240,192,96,0.10) 0%, transparent 60%), linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(240,192,96,0.04) 100%); border: 1px solid rgba(240, 192, 96, 0.22); box-shadow: 0 0 40px rgba(240, 192, 96, 0.05), inset 0 1px 0 rgba(255,255,255,0.05); }
+.founder-photo { width: 156px; height: 156px; border-radius: 50%; border: 3px solid var(--gold); box-shadow: 0 0 0 1px rgba(240,192,96,0.35), 0 0 28px rgba(240,192,96,0.3); object-fit: cover; margin-bottom: 1.1rem; }
+.founder-heading { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.95rem, 2vw, 1.2rem); letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.founder-line { font-size: 0.9rem; color: var(--text); line-height: 1.6; max-width: 26rem; margin-bottom: 1.1rem; }
+.closing-line { font-size: 0.8rem; margin-top: 0.9rem; }
+.closing-line a { color: var(--accent); text-underline-offset: 2px; }
+.closing-discord { color: var(--text-muted); margin-top: 0.5rem; }
+.share-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 30px; border: 0; border-radius: 10px; cursor: pointer; font: 800 14px 'Orbitron', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #1a1005; background: linear-gradient(180deg, #f7dc96 0%, #e3b873 45%, #b07a2a 100%); box-shadow: 0 0 0 1px #ffe8aa inset, 0 0 16px rgba(227,184,115,0.5); transition: box-shadow 0.2s; }
+.share-btn::after { content: ''; position: absolute; top: -20%; left: 8%; width: 22px; height: 140%; transform: rotate(22deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); pointer-events: none; }
+.share-btn:hover { box-shadow: 0 0 0 1px #ffe8aa inset, 0 0 24px rgba(227,184,115,0.75); }
+.share-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.share-btn svg { flex: none; }
+.share-note { margin-top: 10px; font-size: 12px; font-weight: 500; color: #5df07a; }
+.share-link { margin-top: 10px; width: min(100%, 18rem); padding: 0.45rem 0.6rem; border-radius: 6px; text-align: center; border: 1px solid rgba(240,192,96,0.4); background: rgba(5,8,15,0.8); color: var(--white); font: 500 13px 'Space Grotesk', sans-serif; }
+.share-note[hidden], .share-link[hidden] { display: none; }
+.founder .closing-line { margin-top: 1rem; }
+.founder .closing-discord { margin-top: 0.5rem; }
+@media (max-width: 640px) {
+  .founder { padding: 1.5rem 1rem 1.25rem; }
+}
+@media (max-width: 480px) {
+  .page { padding: 1.25rem 1rem 2.5rem; }
+  .footer-links { gap: 0 1rem; }
+  .footer-links a { padding: 0.4rem 0; }
+}
 
-    body {
-      background: #05080f url(/img/hero-sky-phone.webp) center / cover no-repeat;
-      color: #d8e4f5;
-      font-family: 'Space Grotesk', sans-serif;
-    }
+/* ---- Added for the translations only. English gets none of it. Each size keeps the main page's own upper limit. ---- */
+.wait body { visibility: hidden; }                              /* until the words are in: a few milliseconds, so no English flashes by */
+.nw { white-space: nowrap; }
+@media (min-width: 760px) { br.ph { display: none; } }                 /* fixed breaks are for phones */
+html[lang="es"] .hook { font-size: min(24.5px, 5.5vw); }
+html[lang="es"] .store-live { font-size: min(34px, 8vw); }
+html[lang="es"] .tb-heading { font-size: min(26px, 5.3vw); }
+html[lang="fr"] .store-live { font-size: min(29px, 7.1vw); }
+html[lang="fr"] .tb-heading { font-size: min(26px, 5.5vw); }
+html[lang="fr"] .store-label sup { font-size: 0.7em; line-height: 0; }
+@media (max-width: 480px) {
+  html[lang="es"] .eyebrow { letter-spacing: 0.23em; }
+  html[lang="es"] .founder-heading { font-size: min(15.2px, 3.8vw); }
+  html[lang="es"] .share-btn { font-size: min(14px, 3.6vw); padding: 13px 20px; }
+}
+@media (min-width: 700px) { html[lang="es"] .hook { font-size: 30px; } }
 
-    /* One screen: the Earth takes whatever height is left over, so nothing needs a scroll. */
-    .screen {
-      min-height: 100vh;
-      height: 100vh;
-      min-height: 100svh;
-      height: 100svh;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 2.5svh 16px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+/* ---- Added for every language: the 18+ line under the store buttons. 9px above it keeps the badges' clear space (a quarter of their height). ---- */
+.store-age { margin: 9px -16px 0; font-size: 12px; font-weight: 500; line-height: 1.4; color: #b9c8e2; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); text-wrap: balance; }
+html[lang="es"] .store-age { letter-spacing: -0.01em; }              /* one line on a 360 px phone */
 
-    .logo { display: block; width: auto; height: 23svh; max-height: 220px; max-width: 82%; object-fit: contain; flex: none; }
-
-    .art { position: relative; flex: 1 1 0; min-height: 0; max-height: 400px; aspect-ratio: 1; margin: auto 0; max-width: 100%; }
-    .art .earth { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .art .fleet { position: absolute; width: 34%; height: auto; right: -9%; top: 5%; }
-
-    /* Both badges share one height: the widest that fits side by side (Apple's art is 3:1, Google's 3.36:1). */
-    .badges { display: flex; justify-content: center; gap: 12px; flex: none; margin: 2svh 0 3svh; }
-    .badge { display: block; line-height: 0; border-radius: 9px; }
-    .badge img { display: block; height: clamp(40px, calc((100vw - 44px) / 6.36), 64px); width: auto; }
-    .badge:focus-visible { outline: 2px solid #4f8fff; outline-offset: 4px; }
-    /* French badges (?l=fr) are wider: Apple's 3.16:1 plus Google's 3.37:1. */
-    html[lang="fr"] .badge img { height: clamp(40px, calc((100vw - 44px) / 6.53), 64px); }
-
-    footer { flex: none; width: 100%; text-align: center; font-size: 11px; line-height: 1.4; color: #8398b8; }
-    footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
-    footer a { color: #a9bad4; text-decoration: none; padding: 5px 0; }
-    footer a:hover { color: #ffffff; }
-    footer p { font-size: 10px; margin-top: 2px; }
-  </style>
+/* ---- Added for every language, phones only: the store button and the 18+ line always fit the first screen. The Earth is the main page's own size, or
+   what the screen has left (--room) if that is less. Under 640 px of height (--short) the logo and the space around it give way too, a little at a time. ---- */
+:root { --h: 100vh; --badge: 52px; --lines: calc(min(24.5px, 6.2vw) * 2.16 + min(34px, 8.4vw) * 1.15); }              /* headline + "Out now", as set in each language */
+@supports (height: 100svh) { :root { --h: 100svh; } }
+html[lang="es"] { --lines: calc(min(24.5px, 5.5vw) * 3.24 + min(34px, 8vw) * 1.15); }
+html[lang="de"] { --lines: calc(min(24.5px, 6.2vw) * 4.32 + min(34px, 8.4vw) * 1.15); }
+html[lang="fr"] { --lines: calc(min(24.5px, 6.2vw) * 3.24 + min(29px, 7.1vw) * 1.15); }
+@media (max-width: 400px) { :root { --badge: 44px; } }
+@media (max-width: 340px) { :root { --badge: 61px; } }              /* the 18+ line, or the German date, takes a second line there */
+@media (max-width: 699.98px) {
+  .hero { --short: clamp(0px, 640px - var(--h), 120px); --logo: calc(min(330px, 85vw) - var(--short) * 0.4); }
+  .hero-logo { width: var(--logo); margin-top: calc(16px - var(--short) * 0.08); }
+  .hero-earth { margin-top: calc(var(--short) * -0.1); }
+  .hook { margin-bottom: calc(28px - var(--short) * 0.12); }
+  .earth-wrap {
+    /* 152px: every other height and gap from the top of the page to the end of the 18+ line, and 8px to spare */
+    --room: calc((var(--h) - var(--logo) * 0.646 - var(--lines) - var(--badge) - 152px + var(--short) * 0.3) * 1.136);
+    --earth: min(clamp(150px, calc((var(--h) - 540px) * 1.136), 310px), var(--room), max(0px, (var(--room) - 56px) * 9999));              /* under 56px: no Earth */
+  }
+}
+</style>
 </head>
 <body>
-  <main class="screen">
-    <img class="logo" src="/img/logo.webp" alt="Star Thrown" width="760" height="491" />
-    <div class="art" aria-hidden="true">
-      <img class="earth" src="/img/ai-earth.webp" alt="" width="680" height="680" />
-      <img class="fleet" src="/img/hero-fleet.webp" alt="" width="180" height="139" />
+
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <nav class="site-menu" aria-label="Site" data-aria="menu-nav">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu" data-aria="menu-button">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu-panel" id="menu-panel" hidden>
+        <a href="/guides/" data-t="menu-guides">Guides</a>
+        <a href="/support" data-t="menu-support">Support</a>
+      </div>
+    </nav>
+    <img src="/img/logo.webp" alt="Star Thrown" class="hero-logo" width="760" height="491" />
+    <div class="hero-earth" aria-hidden="true"><span class="earth-wrap"><img src="/img/ai-earth.webp" alt="" width="680" height="680" /></span></div>
+    <h1 class="hook" data-t="hook">AI took Earth.<span class="hook-gold">Humans want it back.</span></h1>
+    <div class="hero-strip" id="signup">
+      <div class="strip-inner">
+        <div class="store-block">
+          <p class="store-news"><span class="store-live" data-t="store-live">Out now</span> <span class="store-platforms" data-t="store-platforms">on iPhone and Android.</span></p>
+          <p class="store-since" data-t="store-since">In stores since <b>Dec 17 &middot; 12 PM EST</b></p>
+          <div class="store-row">
+            <a class="store-badge" href="https://apps.apple.com/app/id6781040218"><img src="/img/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+            <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.starthrown&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dlaunch-2026%26utm_content%3Dbio"><img src="/img/badges/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
+          </div>
+          <p class="store-age" data-t="store-age">18+ &middot; In-game purchases (includes random items)</p>
+          <div class="store-when">
+            <p class="store-label" data-t="round-label">First round starts</p>
+            <p class="store-date" data-t="round-date">Dec 19 &middot; 12 PM EST</p>
+          </div>
+          <script>if (Date.now() >= Date.UTC(2026, 11, 19, 17, 0, 0)) document.currentScript.previousElementSibling.hidden = true;</script>
+        </div>
+        <p class="ig-line" data-t="instagram">Follow <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener">@StarThrownGame</a> on Instagram</p>
+      </div>
     </div>
-    <div class="badges">
-      <a class="badge" href="https://apps.apple.com/app/id6781040218"><img src="/img/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a>
-      <a class="badge" href="https://play.google.com/store/apps/details?id=com.starthrown&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dlaunch-2026%26utm_content%3Dbio"><img src="/img/badges/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" /></a>
-    </div>
-    <script>
-      // Ad links carry ?c=<ad name>, e.g. ?c=us-narrow-iphone. It names the ad, never the person, and only goes into the
-      // store links, so the stores can count downloads per ad. Nothing is stored, nothing is sent, anything else is ignored.
-      (function () {
-        var PT = '128992206';  // App Store Connect provider number, from the campaign link Apple generated.
-        var c = new URLSearchParams(location.search).get('c') || '';
-        if (!/^[a-z0-9-]{1,30}$/.test(c)) c = '';
-        var apple = document.querySelector('a[href^="https://apps.apple.com/"]');
-        var play = document.querySelector('a[href^="https://play.google.com/"]');
-        if (apple) apple.href = 'https://apps.apple.com/app/apple-store/id6781040218?pt=' + PT + '&ct=' + (c || 'bio') + '&mt=8';
-        if (play && c) play.href = 'https://play.google.com/store/apps/details?id=com.starthrown&referrer=' +
-          encodeURIComponent('utm_source=meta&utm_medium=paid&utm_campaign=' + c);
-      })();
-    </script>
-    <footer>
-      <nav aria-label="Footer">
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/terms">Terms of Service</a>
-        <a href="/ko/privacy" lang="ko">개인정보 처리방침(한국)</a>
-        <a href="/support#jugendschutz" lang="de">Jugendschutz</a>
-      </nav>
-      <p>18+ &middot; In-game purchases (includes random items)</p>
-      <p>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Google Play and the Google Play logo are trademarks of Google LLC.</p>
-    </footer>
-    <script>
-      // Quebec ads link to /download?l=fr: the page in French, as Quebec requires, with both stores' French badges.
-      // With scripts off the page stays as written.
-      if (new URLSearchParams(location.search).get('l') === 'fr') {
-        (function () {
-          document.documentElement.lang = 'fr';
-          var b = document.querySelectorAll('.badge img');
-          b[0].src = '/img/badges/app-store-badge-fr.svg'; b[0].alt = "Télécharger dans l'App Store"; b[0].width = 127;
-          b[1].src = '/img/badges/google-play-badge-fr.png'; b[1].alt = 'Disponible sur Google Play'; b[1].width = 646; b[1].height = 192;
-          var a = document.querySelectorAll('footer nav a'), p = document.querySelectorAll('footer p');
-          a[0].href = '/fr/privacy'; a[0].textContent = 'Politique de confidentialité';
-          a[1].href = '/fr/terms'; a[1].textContent = "Conditions d'utilisation";
-          p[0].textContent = '18+ · Achats intégrés (comprend des objets aléatoires)';
-          p[1].textContent = "Apple, le logo Apple, iPhone et App Store sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays et régions. Google Play et le logo Google Play sont des marques de Google LLC.";
-        })();
+  </header>
+
+  <script type="application/json" id="st-words">{"es":{"words":{"title":"Star Thrown — La IA conquistó la Tierra. Los humanos quieren recuperarla.","description":"Star Thrown es un juego de estrategia multijugador masivo ambientado en el espacio, ya disponible en iPhone y Android. Escanea a un rival, mira el resultado previsto, ataca y lucha junto a tu alianza por la Tierra.","menu-nav":"Sitio","menu-button":"Menú","menu-guides":"Guías","menu-support":"Soporte","hook":"La IA conquistó la Tierra.<span class=\"hook-gold\">Los humanos <br class=\"ph\">quieren recuperarla.<\/span>","store-live":"Ya disponible","store-platforms":"en iPhone y Android.","store-since":"En tiendas desde el [[17 dic · 12:00 EST]]","store-age":"18+ · Compras dentro del juego (incluye artículos aleatorios)","round-label":"Primera ronda","round-date":"19 dic · 12:00 EST","instagram":"Sigue a [[@StarThrownGame]] en Instagram","genre":"Juego de estrategia MMO para móviles","takeback":"Así recuperas la Tierra","tb1-title":"Construye tu Dominio.","tb1-text":"Haz crecer tu flota, mejora tu tecnología y captura asteroides para obtener recursos.","tb1-alt":"Un Dominio, una flota y la pantalla de Tecnología","tb2-title":"Únete a una alianza.","tb2-text":"Forma equipo con jugadores reales. Envía flotas a defender a tus aliados, coordínate en el chat de alianza e investiga tecnología de alianza que ayuda a todos sus miembros.","tb2-alt":"Tres Dominios de la alianza Ember Guild","tb3-title":"Recupera lo que es tuyo.","tb3-text":"Captura avanzadas de las máquinas y de alianzas rivales, y lucha junto a los tuyos por la Tierra, en el centro de la galaxia.","tb3-alt":"Una flota humana intercambia disparos con una avanzada de la IA","tb4-title":"Gana la ronda.","tb4-text":"Cuando termina la ronda, el Dominio con la puntuación más alta y la alianza más fuerte encabezan la clasificación final.","tb4-alt":"Un Dominio bañado en luz dorada con una insignia de número 1","swipe":"Desliza →","battles":"Así son las batallas","s1-title":"Escanea.","s1-text":"Escanea a un rival antes de atacar. Con tu flota en camino, vuelve a escanearlo para ver quién lo defiende y tomar la decisión final.","s1-alt":"Una flota proyecta su haz de escaneo sobre un Dominio rival, marcado con la etiqueta ESCANEANDO","s2-title":"Calcula.","s2-text":"Abre la Calculadora de Batalla desde un escaneo, con los datos de la flota rival ya cargados. Antes de atacar, mira el resultado previsto y cómo cambiaría tu puntuación.","s2-alt":"La Calculadora de Batalla muestra el Resultado Previsto y el Resultado Detallado de un ataque contra Mira Harbor","s3-title":"Ataca.","s3-text":"Envía tu flota. Puedes retirarla antes de que llegue. Tras el combate, consulta el informe de batalla.","s3-alt":"Un Dominio dispara un rayo desde sus anillos contra una flota atacante","bigger-title":"A mayor rival, más puntos.","bigger-text":"Si vences a un rival más grande, sumas más puntos. Si es mucho más pequeño, sumas muchos menos. En Star Thrown, enfrentarte a alguien de tu tamaño o más grande rinde más que aprovecharte de los más débiles.","bigger-alt":"Una flota pequeña se dirige a un Dominio mucho más grande que ella","founder-alt":"Stardust, la creadora de Star Thrown","founder":"Apoya a una desarrolladora en solitario.","founder-text":"Star Thrown™ es obra de una sola persona, así que cada jugador que lo descubre cuenta. ¿Conoces a algún fan de los juegos de estrategia? Envíale esto.","share-button":"Compartir Star Thrown","share-copied":"✓ Enlace copiado","share-field":"Enlace a Star Thrown","share-text":"La IA conquistó la Tierra. Los humanos quieren recuperarla.","get-line":"¿Aún no juegas? [[Descarga Star Thrown ↑]]","discord-line":"¿Dudas? Pregunta en nuestro [[Discord]].","age-line":"Star Thrown está destinado a jugadores de 18 años o más. Compras dentro del juego (incluye artículos aleatorios).","footer-nav":"Pie de página","footer-by":"Por [[Boundless Alchemy]]","footer-privacy":"Política de Privacidad","footer-terms":"Términos de Uso","footer-report":"Denunciar contenido ilegal","footer-delete":"Eliminar cuenta","footer-changelog":"Historial de cambios legales","footer-odds":"Probabilidades del Entrenamiento de Capitán","footer-press":"Prensa: press@boundlessalchemy.io","trademarks":"Apple, el logotipo de Apple, iPhone y App Store son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC. Android es una marca comercial de Google LLC."},"links":{"/privacy":"/es/privacy","/training-odds":"/es/training-odds"},"badges":{"es":{"apple":["app-store-badge-es.svg","Consíguelo en el App Store",120,40],"google":["google-play-badge-es.png","Disponible en Google Play",646,192]},"all":{"apple":["app-store-badge-es-mx.svg","Descárgalo en el App Store",120,40],"google":["google-play-badge-es-419.png","Descargar en Google Play",646,192]}}},"de":{"words":{"title":"Star Thrown – Die KI hat die Erde erobert. Die Menschen wollen sie zurück.","description":"Star Thrown ist ein MMO-Strategiespiel im Weltraum, jetzt für iPhone und Android erhältlich. Scanne einen Gegner, prüfe das voraussichtliche Ergebnis, greif dann an und kämpfe mit deiner Allianz um die Erde.","menu-nav":"Website","menu-button":"Menü","menu-guides":"Anleitungen","menu-support":"Support","hook":"Die KI hat <br class=\"ph\">die Erde erobert.<span class=\"hook-gold\">Die Menschen <br class=\"ph\">wollen sie zurück.<\/span>","store-live":"Ab sofort","store-platforms":"für iPhone und Android.","store-since":"Erhältlich seit dem [[17. Dez. · 18 Uhr MEZ]]","store-age":"18+ · In-Game-Käufe (enthält zufällige Objekte)","round-label":"Start der ersten Runde","round-date":"19. Dez. · 18 Uhr MEZ","instagram":"Folge [[@StarThrownGame]] auf Instagram","genre":"Mobiles MMO-Strategiespiel","takeback":"So holst du <br class=\"ph\">die Erde zurück","tb1-title":"Bau dein Stardom auf.","tb1-text":"Vergrößere deine Flotte, verbessere deine Technologie und erbeute Asteroiden, um Ressourcen zu gewinnen.","tb1-alt":"Ein Stardom, eine Flotte und der Technologie-Bildschirm","tb2-title":"Tritt einer Allianz bei.","tb2-text":"Tu dich mit echten Spielern zusammen. Schickt euch gegenseitig Flotten zur Verteidigung, sprecht euch im Allianz-Chat ab und erforscht Allianztechnologie, die allen Mitgliedern hilft.","tb2-alt":"Drei verbündete Stardoms der Ember Guild","tb3-title":"Hol dir, was dir gehört.","tb3-text":"Nimm den Maschinen und feindlichen Allianzen Außenposten ab und kämpfe mit deiner Allianz um die Erde im Zentrum der Galaxie.","tb3-alt":"Eine Flotte der Menschen im Feuergefecht mit einem KI-Außenposten","tb4-title":"Gewinne die Runde.","tb4-text":"Am Ende der Runde stehen das Stardom mit den meisten Punkten und die stärkste Allianz ganz oben im Endstand.","tb4-alt":"Ein Stardom in goldenem Licht mit der Plakette „#1“","swipe":"Wischen →","battles":"So laufen Kämpfe ab","s1-title":"Scannen.","s1-text":"Scanne einen Gegner, bevor du angreifst. Scanne ihn erneut, bevor deine Flotte ankommt: Sieh nach, wer verteidigt, und triff deine endgültige Entscheidung.","s1-alt":"Der Scan-Kegel einer Flotte erfasst ein gegnerisches Stardom, darunter die Anzeige „Scan läuft...“","s2-title":"Berechnen.","s2-text":"Öffne den Kampfrechner direkt aus einem Scan, dann ist die gegnerische Flotte schon eingetragen. So siehst du vor dem Angriff, wie er voraussichtlich ausgeht und sich auf deine Punkte auswirkt.","s2-alt":"Der Kampfrechner zeigt das voraussichtliche und das detaillierte Ergebnis eines Angriffs auf Mira Harbor","s3-title":"Angreifen.","s3-text":"Schick deine Flotte los. Bis sie ankommt, kannst du sie zurückrufen. Nach dem Kampf liest du den Kampfbericht.","s3-alt":"Ein Stardom feuert auf eine angreifende Flotte","bigger-title":"Größere Ziele, mehr Punkte.","bigger-text":"Schlägst du einen größeren Spieler, bekommst du mehr Punkte. Bei einem viel kleineren sind es deutlich weniger. In Star Thrown bringt es dir mehr, dich mit gleich großen oder größeren Gegnern anzulegen, als kleinere zu schikanieren.","bigger-alt":"Eine kleine Flotte fliegt auf ein Stardom zu, das um ein Vielfaches größer ist","founder-alt":"Stardust, die Entwicklerin von Star Thrown","founder":"Unterstütze eine <span class=\"nw\">Solo-Entwicklerin.<\/span>","founder-text":"Star Thrown™ wird von einer einzigen Person gemacht, da zählt jeder Spieler, der davon erfährt. Kennst du jemanden, der Strategiespiele liebt? Dann schick das hier weiter.","share-button":"Star Thrown teilen","share-copied":"✓ Link kopiert","share-field":"Link zu Star Thrown","share-text":"Die KI hat die Erde erobert. Die Menschen wollen sie zurück.","get-line":"Noch nicht dabei? [[Hol dir Star Thrown ↑]]","discord-line":"Fragen? Stell sie auf unserem [[Discord]].","age-line":"Star Thrown ist nur für Spieler ab 18 Jahren. <span class=\"nw\">In-Game-Käufe<\/span> (enthält zufällige Objekte).","footer-nav":"Fußzeile","footer-by":"Von [[Boundless Alchemy]]","footer-privacy":"Datenschutzerklärung","footer-terms":"Nutzungsbedingungen","footer-report":"Rechtswidrige Inhalte melden","footer-delete":"Konto löschen","footer-changelog":"Änderungen der Rechtstexte","footer-odds":"Kapitänstraining-Quoten","footer-press":"Presse: press@boundlessalchemy.io","trademarks":"Apple, das Apple-Logo, iPhone und App Store sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. Google Play und das Google Play-Logo sind Marken von Google LLC. Android ist eine Marke von Google LLC."},"links":{"/privacy":"/de/privacy","/training-odds":"/de/training-odds"},"badges":{"all":{"apple":["app-store-badge-de.svg","Laden im App Store",120,40],"google":["google-play-badge-de.png","Jetzt bei Google Play",646,192]}}},"fr":{"words":{"title":"Star Thrown — L’IA a pris la Terre. Les humains veulent la reprendre.","description":"Star Thrown est un jeu de stratégie massivement multijoueur qui se déroule dans l’espace, déjà disponible sur iPhone et Android. Scanne un rival, découvre le résultat prévu, puis frappe, et bats-toi aux côtés de ton alliance pour la Terre.","menu-nav":"Site","menu-button":"Menu","menu-guides":"Guides","menu-support":"Assistance","hook":"L’IA a pris la Terre.<span class=\"hook-gold\">Les humains veulent <br class=\"ph\">la reprendre.<\/span>","store-live":"Déjà disponible","store-platforms":"sur iPhone et Android.","store-since":"Sorti le [[17 déc. · 12 h EST]]","store-age":"18+ · Achats intégrés (comprend des objets aléatoires)","round-label":"Début de la 1<sup>re<\/sup> manche","round-date":"19 déc. · 12 h EST","instagram":"Suis [[@StarThrownGame]] sur Instagram","genre":"Jeu de stratégie MMO mobile","takeback":"Comment la reprendre","tb1-title":"Développe ton Stardom.","tb1-text":"Agrandis ta flotte, améliore tes technologies et capture des astéroïdes pour obtenir des ressources.","tb1-alt":"Un Stardom, une flotte et l’écran Technologie","tb2-title":"Rejoins une alliance.","tb2-text":"Fais équipe avec de vrais joueurs. Défendez-vous mutuellement avec vos flottes, coordonnez-vous dans le chat d’alliance et recherchez des technologies d’alliance utiles à tous les membres.","tb2-alt":"Trois Stardoms alliés de l’Ember Guild","tb3-title":"Reprends ce qui est à toi.","tb3-text":"Prends des avant-postes aux machines et aux alliances rivales, et bats-toi aux côtés de ton alliance pour la Terre, au centre de la galaxie.","tb3-alt":"Une flotte humaine échange des tirs avec un avant-poste de l’IA","tb4-title":"Gagne la manche.","tb4-text":"À la fin de la manche, le Stardom au meilleur score et l’alliance la plus forte arrivent en tête du classement final.","tb4-alt":"Un Stardom dans une lumière dorée, avec un badge numéro 1","swipe":"Glisse →","battles":"Comment combattre","s1-title":"Scanne.","s1-text":"Scanne un rival avant d’attaquer. Refais un scan avant l’arrivée de ta flotte pour voir qui défend, puis prends ta décision finale.","s1-alt":"Une flotte scanne le Stardom d’un rival, avec la mention « Scan en cours »","s2-title":"Calcule.","s2-text":"Ouvre le Calculateur de combat depuis un scan : la flotte de ton rival y est déjà. Avant d’attaquer, découvre le résultat prévu et son effet sur tes points.","s2-alt":"Les panneaux « Résultat prévu » et « Résultat détaillé » du Calculateur de combat, pour une attaque contre Mira Harbor","s3-title":"Frappe.","s3-text":"Envoie ta flotte. Tu peux la rappeler avant son arrivée. Après la bataille, consulte le rapport de combat.","s3-alt":"Un Stardom tire un rayon sur une flotte qui l’attaque","bigger-title":"Vise plus gros, marque plus.","bigger-text":"Bats un joueur plus gros que toi et tu marques plus de points. S’il est bien plus petit, beaucoup moins. Dans Star Thrown, affronter un rival de ta taille ou plus gros rapporte plus que de t’en prendre à plus petit que toi.","bigger-alt":"Une petite flotte se dirige vers un Stardom plusieurs fois plus grand qu’elle","founder-alt":"Stardust, la créatrice de Star Thrown","founder":"Soutiens une dev solo.","founder-text":"Star Thrown™ est créé par une seule personne, alors chaque joueur qui en entend parler, ça compte. Tu connais quelqu’un qui aime les jeux de stratégie ? Envoie-lui ce lien.","share-button":"Partager le jeu","share-copied":"✓ Lien copié","share-field":"Lien vers Star Thrown","share-text":"L’IA a pris la Terre. Les humains veulent la reprendre.","get-line":"Tu n’y joues pas encore ? [[Télécharge le jeu ↑]]","discord-line":"Des questions ? Pose-les sur notre [[Discord]].","age-line":"Star Thrown est destiné aux joueurs âgés de 18 ans et plus. Achats intégrés (comprend des objets aléatoires).","footer-nav":"Pied de page","footer-by":"Par [[Boundless Alchemy]]","footer-privacy":"Politique de confidentialité","footer-terms":"Conditions d’utilisation","footer-report":"Signaler un contenu illicite","footer-delete":"Supprimer le compte","footer-changelog":"Journal des modifications juridiques","footer-odds":"Probabilités de formation des capitaines","footer-press":"Presse : press@boundlessalchemy.io","trademarks":"Apple, le logo Apple, iPhone et App Store sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays et régions. Google Play et le logo Google Play sont des marques de Google LLC. Android est une marque de Google LLC."},"links":{"/privacy":"/fr/privacy","/terms":"/fr/terms","/terms#report-illegal-content":"/fr/terms#report-illegal-content","/training-odds":"/fr/training-odds"},"badges":{"all":{"apple":["app-store-badge-fr.svg","Télécharger dans l’App Store",127,40],"google":["google-play-badge-fr.png","Disponible sur Google Play",646,192]}},"france":{"description":"Star Thrown est un jeu de stratégie massivement multijoueur qui se déroule dans l’espace, déjà disponible sur Android. Scanne un rival, découvre le résultat prévu, puis frappe, et bats-toi aux côtés de ton alliance pour la Terre.","store-platforms":"sur Android.","trademarks":"Google Play et le logo Google Play sont des marques de Google LLC. Android est une marque de Google LLC."}}}</script>
+  <script>
+    // Puts the words of the chosen language in. Called under the header and after each section, so nothing is seen, and no picture is loaded, in English first.
+    (function () {
+      var root = document.documentElement, all = ST.lang === 'en' ? null : JSON.parse(document.getElementById('st-words').textContent)[ST.lang];
+      ST.france = ST.lang === 'fr' && ST.land === 'fr';  // the game is not in the French App Store
+      if (all) {
+        ST.words = all.words;
+        if (ST.france) for (var k in all.france) ST.words[k] = all.france[k];
+        document.title = ST.words.title;
+        document.querySelector('meta[name="description"]').content = ST.words.description;
       }
-    </script>
-  </main>
+      function each(sel, fn) { [].forEach.call(document.querySelectorAll(sel), fn); }
+      function attr(data, to) { each('[' + data + ']', function (e) { e.setAttribute(to, ST.words[e.getAttribute(data)]); }); }
+      ST.say = function () {
+        if (!all) return;
+        each('[data-t]', function (e) {
+          var s = ST.words[e.getAttribute('data-t')], p = s.split(/\[\[|\]\]/), mid = e.querySelector('a, b');
+          if (p.length === 3) {  // words, a link or a bold part, words: the link itself is kept
+            mid.innerHTML = p[1];
+            e.textContent = '';
+            e.appendChild(document.createTextNode(p[0])); e.appendChild(mid); e.appendChild(document.createTextNode(p[2]));
+          } else if (e.querySelector('.tb-num, svg')) e.lastChild.nodeValue = s;  // after a step number or the share icon
+          else e.innerHTML = s;
+          e.removeAttribute('data-t');
+        });
+        attr('data-alt', 'alt'); attr('data-aria', 'aria-label');
+        each('img[data-pic]', function (i) { i.src = i.getAttribute('src').replace('.webp', '-' + ST.lang + '.webp'); i.removeAttribute('data-pic'); });
+        each('footer a', function (a) { var to = all.links[a.getAttribute('href')]; if (to) a.href = to; });
+      };
+      try { ST.say(); } finally { root.className = ''; }
+
+      // The store links, as on the live /get/ and /download pages: ?c= names the ad, never the person, and only goes into the store links.
+      var PT = '128992206';  // App Store Connect provider number, from the campaign link Apple generated.
+      var c = ST.c;
+      var apple = document.querySelector('a[href^="https://apps.apple.com/"]');
+      var play = document.querySelector('a[href^="https://play.google.com/"]');
+      if (apple) apple.href = 'https://apps.apple.com/app/apple-store/id6781040218?pt=' + PT + '&ct=' + (c || 'bio') + '&mt=8';
+      if (play && c) play.href = 'https://play.google.com/store/apps/details?id=com.starthrown&referrer=' +
+        encodeURIComponent('utm_source=meta&utm_medium=paid&utm_campaign=' + c);
+      function badge(a, b) { var i = a && a.querySelector('img'); if (i) { i.src = '/img/badges/' + b[0]; i.alt = b[1]; i.width = b[2]; i.height = b[3]; } }
+      if (all) { var set = all.badges[ST.land] || all.badges.all; badge(apple, set.apple); badge(play, set.google); }
+      // Google Play alone on an Android phone, and always for France. On an iPhone or a computer both buttons stay.
+      if (apple && (ST.france || /Android/i.test(navigator.userAgent))) apple.parentNode.removeChild(apple);
+    })();
+  </script>
+
+  <div class="page">
+
+    <main>
+
+
+      <section class="takeback" aria-labelledby="takeback-heading">
+        <p class="eyebrow" data-t="genre">Mobile MMO Strategy Game</p>
+        <h2 id="takeback-heading" class="tb-heading" data-t="takeback">How you take it back</h2>
+        <ol class="tb-row" id="tb-row">
+          <li class="tb-card">
+            <div class="tb-art"><img data-pic src="/img/take-back/1-build.webp" alt="A Stardom, a fleet and the Technology screen" data-alt="tb1-alt" width="840" height="600" loading="lazy" /><span class="tb-num" aria-hidden="true">1</span></div>
+            <div class="tb-body">
+              <h3 class="tb-title" data-t="tb1-title"><span class="tb-num" aria-hidden="true">1</span>Build your Stardom.</h3>
+              <p data-t="tb1-text">Grow your fleet, improve your technology, and capture asteroids for resources.</p>
+            </div>
+          </li>
+          <li class="tb-card">
+            <div class="tb-art"><img src="/img/take-back/2-alliance.webp" alt="Three allied Stardoms of the Ember Guild" data-alt="tb2-alt" width="840" height="600" loading="lazy" /><span class="tb-num" aria-hidden="true">2</span></div>
+            <div class="tb-body">
+              <h3 class="tb-title" data-t="tb2-title"><span class="tb-num" aria-hidden="true">2</span>Join an alliance.</h3>
+              <p data-t="tb2-text">Team up with real players. Send fleets to defend each other, coordinate in alliance chat, and research alliance technology that helps all alliance members.</p>
+            </div>
+          </li>
+          <li class="tb-card">
+            <div class="tb-art"><img src="/img/take-back/3-outposts.webp" alt="A human fleet trading fire with an AI outpost" data-alt="tb3-alt" width="840" height="600" loading="lazy" /><span class="tb-num" aria-hidden="true">3</span></div>
+            <div class="tb-body">
+              <h3 class="tb-title" data-t="tb3-title"><span class="tb-num" aria-hidden="true">3</span>Take back what&rsquo;s yours.</h3>
+              <p data-t="tb3-text">Win outposts from the machines and rival alliances, and fight together for Earth at the center of the galaxy.</p>
+            </div>
+          </li>
+          <li class="tb-card">
+            <div class="tb-art"><img src="/img/take-back/4-win.webp" alt="A Stardom in gold light with a #1 badge" data-alt="tb4-alt" width="840" height="600" loading="lazy" /><span class="tb-num" aria-hidden="true">4</span></div>
+            <div class="tb-body">
+              <h3 class="tb-title" data-t="tb4-title"><span class="tb-num" aria-hidden="true">4</span>Win the round.</h3>
+              <p data-t="tb4-text">When the round ends, the highest-scoring Stardom and the strongest alliance top the final standings.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="tb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <p class="tb-swipe" aria-hidden="true" data-t="swipe">Swipe &rarr;</p>
+      </section>
+      <script>
+        // Phone swipe row: the gold dot follows the card in view
+        (function () {
+          var row = document.getElementById('tb-row'), dots = document.querySelectorAll('.tb-dots i');
+          function update() {
+            var step = row.children[0].getBoundingClientRect().width + 12;
+            var k = Math.round(row.scrollLeft / step);
+            if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) k = dots.length - 1;
+            for (var i = 0; i < dots.length; i++) dots[i].className = i === k ? 'on' : '';
+          }
+          row.addEventListener('scroll', update, { passive: true });
+        })();
+        ST.say();
+      </script>
+
+      <section class="battles" aria-labelledby="battles-heading">
+        <h2 id="battles-heading" class="tb-heading" data-t="battles">How battles work</h2>
+        <ol class="bt-steps">
+          <li class="bt-step">
+            <span class="tb-num" aria-hidden="true">1</span>
+            <div class="bt-art"><img data-pic src="/img/battles/1-scan.webp" alt="A fleet&rsquo;s scan cone locked on a rival Stardom, with a SCANNING tag" data-alt="s1-alt" width="1080" height="720" loading="lazy" /></div>
+            <h3 class="bt-title" data-t="s1-title"><span class="tb-num" aria-hidden="true">1</span>Scan.</h3>
+            <p data-t="s1-text">Scan a rival before you attack. Then scan again before your fleet lands to see who&rsquo;s defending, and make your final call.</p>
+          </li>
+          <li class="bt-step">
+            <span class="tb-num" aria-hidden="true">2</span>
+            <div class="bt-art"><img data-pic src="/img/battles/2-calculate.webp" alt="The Battle Calculator&rsquo;s Projected Outcome and Detailed Outcome for an attack on Mira Harbor" data-alt="s2-alt" width="1080" height="720" loading="lazy" /></div>
+            <h3 class="bt-title" data-t="s2-title"><span class="tb-num" aria-hidden="true">2</span>Calculate.</h3>
+            <p data-t="s2-text">Open the Battle Calculator straight from a scan and your rival&rsquo;s fleet is filled in. See the projected result and your score change before you launch.</p>
+          </li>
+          <li class="bt-step">
+            <span class="tb-num" aria-hidden="true">3</span>
+            <div class="bt-art"><img src="/img/battles/3-strike.webp" alt="A Stardom&rsquo;s ring rail firing on an attacking fleet" data-alt="s3-alt" width="560" height="373" loading="lazy" /></div>
+            <h3 class="bt-title" data-t="s3-title"><span class="tb-num" aria-hidden="true">3</span>Strike.</h3>
+            <p data-t="s3-text">Launch your fleet. You can recall it before it lands. After the battle, read the battle report.</p>
+          </li>
+        </ol>
+        <div class="bt-rule">
+          <div class="bt-rule-art"><img src="/img/battles/bigger-targets.webp" alt="One small fleet heading for a Stardom many times its size" data-alt="bigger-alt" width="1380" height="750" loading="lazy" /></div>
+          <div class="bt-rule-body">
+            <h3 class="bt-title" data-t="bigger-title">Bigger targets score more.</h3>
+            <p data-t="bigger-text">Beat a bigger player and you score more. Beat a much smaller one and you score far less. In Star Thrown, taking on someone your own size or punching up pays more than bullying.</p>
+          </div>
+        </div>
+      </section>
+      <script>ST.say();</script>
+
+      <section class="founder" aria-labelledby="founder-heading">
+        <img class="founder-photo" src="/img/founder.webp" width="340" height="340" loading="lazy" alt="Stardust, who made Star Thrown" data-alt="founder-alt" />
+        <h2 id="founder-heading" class="founder-heading" data-t="founder">Support a solo dev.</h2>
+        <p class="founder-line" data-t="founder-text">Star Thrown&trade; is made by one person, so every player who hears about it counts. Know someone who loves strategy games? Send&nbsp;them&nbsp;this.</p>
+        <button type="button" class="share-btn" id="share-btn" data-t="share-button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1005" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share Star Thrown</button>
+        <p class="share-note" id="share-note" role="status" hidden data-t="share-copied">&#10003; Link copied</p>
+        <input class="share-link" id="share-link" type="text" value="https://starthrown.com/" readonly aria-label="Link to Star Thrown" data-aria="share-field" hidden />
+        <p class="closing-line" data-t="get-line">Not playing yet? <a href="#signup" id="get-up">Get Star Thrown &uarr;</a></p>
+        <p class="closing-line closing-discord" data-t="discord-line">Questions? Ask in our <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener">Discord</a>.</p>
+      </section>
+      <script>
+        // Share card: the share sheet on touch devices; elsewhere copy the link ("Link copied"), or show it selected if copying fails
+        (function () {
+          var URL_ = 'https://starthrown.com/', btn = document.getElementById('share-btn');
+          var note = document.getElementById('share-note'), field = document.getElementById('share-link'), timer;
+          function copied() { field.hidden = true; note.hidden = false; clearTimeout(timer); timer = setTimeout(function () { note.hidden = true; }, 3500); }
+          function showField() {  // the async clipboard can be refused (e.g. in a frame): try the older copy on the selected link
+            note.hidden = true; field.hidden = false; field.focus(); field.select();
+            var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+            if (ok) copied();
+          }
+          function copy() {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(URL_).then(copied, showField);
+            else showField();
+          }
+          btn.addEventListener('click', function () {
+            var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+            if (touch && navigator.share) {
+              navigator.share({ url: URL_, title: 'Star Thrown', text: ST.words ? ST.words['share-text'] : 'AI took Earth. Humans want it back.' })
+                .catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+            } else copy();
+          });
+          // Get Star Thrown: back up to the store block, focus on the first store button
+          document.getElementById('get-up').addEventListener('click', function (e) {
+            var signup = document.getElementById('signup'), first = signup && signup.querySelector('.store-badge');
+            if (!signup) return;
+            e.preventDefault();
+            var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            signup.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+            if (first) first.focus({ preventScroll: true });
+          });
+        })();
+      </script>
+
+      <p class="age-notice" data-t="age-line">Star Thrown is intended for players 18 years of age and older. In-game purchases (includes random items).</p>
+
+    </main>
+  </div>
+
+  <footer>
+    <p class="studio-credit" data-t="footer-by">By <a href="https://boundlessalchemy.io" target="_blank" rel="noopener" class="studio-link">Boundless Alchemy</a></p>
+    <nav class="footer-links" aria-label="Footer" data-aria="footer-nav">
+      <a href="/privacy" class="studio-link" data-t="footer-privacy">Privacy Policy</a>
+      <a href="/terms" class="studio-link" data-t="footer-terms">Terms of Service</a>
+      <a href="/terms#report-illegal-content" class="studio-link" data-t="footer-report">Report illegal content</a>
+      <a href="/ko/privacy" lang="ko" class="studio-link">개인정보 처리방침(한국)</a>
+      <a href="/support#jugendschutz" lang="de" class="studio-link">Jugendschutz</a>
+      <a href="/delete-account" class="studio-link" data-t="footer-delete">Delete Account</a>
+      <a href="/legal/changelog" class="studio-link" data-t="footer-changelog">Legal Changelog</a>
+      <a href="/training-odds" class="studio-link" data-t="footer-odds">Captain Training Odds</a>
+      <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener" class="studio-link">Discord</a>
+      <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener" class="studio-link">Instagram</a>
+      <a href="mailto:press@boundlessalchemy.io" class="studio-link" data-t="footer-press">Press: press@boundlessalchemy.io</a>
+    </nav>
+    <p class="footer-press" data-t="trademarks">Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Google Play and the Google Play logo are trademarks of Google LLC. Android is a trademark of Google LLC.</p>
+  </footer>
+  <script>ST.say();</script>
+
+  <script>
+    // ── Procedural starfield ───────────────────────────────────────
+    (function () {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+
+      let stars = [];
+      const STAR_COUNT = 260;
+
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function seed() {
+        stars = [];
+        for (let i = 0; i < STAR_COUNT; i++) {
+          stars.push({
+            x:       Math.random() * canvas.width,
+            y:       Math.random() * canvas.height,
+            r:       Math.random() * 1.2 + 0.2,
+            alpha:   Math.random() * 0.6 + 0.15,
+            speed:   Math.random() * 0.25 + 0.05,
+            twinkle: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.008 + Math.random() * 0.012,
+          });
+        }
+      }
+
+      function draw(ts) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const t = ts * 0.001;
+
+        stars.forEach(s => {
+          s.twinkle += s.twinkleSpeed;
+          const a = s.alpha * (0.6 + 0.4 * Math.sin(s.twinkle));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(200, 220, 255, ${a})`;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      seed();
+      requestAnimationFrame(draw);
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { resize(); seed(); }, 150);
+      });
+    }());
+  </script>
+
+  <script>
+    // ── Site menu ──────────────────────────────────────────────────
+    (function () {
+      const btn = document.querySelector('.menu-toggle');
+      const panel = document.getElementById('menu-panel');
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+      }
+      btn.addEventListener('click', () => setOpen(panel.hidden));
+      document.addEventListener('click', (e) => {
+        if (!panel.hidden && !e.target.closest('.site-menu')) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+      });
+    }());
+  </script>
+
+
 </body>
 </html>
