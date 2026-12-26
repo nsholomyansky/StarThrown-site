@@ -37,6 +37,9 @@ run fails.
   hash, so the URL can be shared. The language links keep the selected galaxy.
 - Every figure is printed exactly as the document has it (`percent`, `amountText`, `levelCapText`,
   `duplicateXpAmountText`). The generator never does arithmetic on odds. `publishedAt` is never shown.
+  One exception, in spelling only: Spanish, German, French, Portuguese and Turkish write "1,000" as
+  "1 000" with a no-break space (`thousandsSeparator` in `config.json`), because a comma marks
+  decimals there. Percentages keep the document's dot (Compliance, 2026-12-26).
 - A galaxy the document marks `valid: false` shows "Odds temporarily unavailable", and the run fails.
 - **Odds change notice (BL-558).** When a galaxy's entry carries `upcoming` (see below), the galaxy
   shows a line at the top ("Odds change on {date}. Round N changes 3 outcomes.") linking to a block
@@ -64,7 +67,7 @@ worse than an hour-old page. The daily check compares the pointer and the block 
 
 | File | What it is |
 |---|---|
-| `config.json` | `databaseHost` (the database of the players the page discloses to: **staging during the beta**, production from launch; every run fails if it is unset), `devDatabaseHost` (previews only), page file name, site URL, locales, `termsLocales` (the languages with their own Terms and Privacy pages; the footer links both) |
+| `config.json` | `databaseHost` (the database of the players the page discloses to: **staging during the beta**, production from launch; every run fails if it is unset), `devDatabaseHost` (previews only), page file name, site URL, locales, `termsLocales` (the languages with their own Terms and Privacy pages; the footer links both), `thousandsSeparator` (languages that do not write "1,000" with a comma) |
 | `i18n/<locale>.json` | Every word on the page. `en.json` is the reference: other locales must have every key it has |
 | `lib.mjs` | Shared plumbing: reading the config, the document and the strings, and validating the document |
 | `build.mjs` | Renders the pages |
@@ -124,7 +127,8 @@ when it switched: production's document was public and built all pages cleanly (
 1. Copy `i18n/en.json` to `i18n/<locale>.json` (one of the codes in `config.json` `locales`).
 2. Translate every value. Keep the `{placeholders}` exactly. Keys ending in `Html` may contain
    `<strong>`; keep the tags. Numbers and percentages are printed exactly as the document has them in
-   every language, so do not translate them.
+   every language, so do not translate them. If the language uses a comma for decimals, add it to
+   `thousandsSeparator` in `config.json`.
 3. Run `build.mjs`, then `check.mjs`, and commit `i18n/<locale>.json` with the new
    `<locale>/training-odds.html`.
 

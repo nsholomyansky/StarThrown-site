@@ -417,6 +417,25 @@ export function termsPath(cfg, locale) {
   return cfg.termsLocales.includes(locale) ? `/${locale}/terms` : '/terms';
 }
 
+// The document writes XP amounts the English way ("1,000"). Where a comma marks decimals that reads
+// as 1, so config thousandsSeparator gives those languages a no-break space instead (Compliance,
+// 2026-12-26). Only the comma between thousands changes: no digit, and never a percentage.
+export function amountIn(cfg, locale, amountText) {
+  const sep = (cfg.thousandsSeparator || {})[locale];
+  return sep === undefined || amountText === undefined ? amountText : amountText.replace(/(?<=\d),(?=\d{3}(?!\d))/g, sep);
+}
+
+// The galaxies with every XP amount written for one language; everything else is as in the document.
+export function galaxiesIn(cfg, locale, galaxies) {
+  const AMOUNTS = new Set(['amountText', 'duplicateXpAmountText']);
+  const walk = v => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v === null || typeof v !== 'object') return v;
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, AMOUNTS.has(k) ? amountIn(cfg, locale, x) : walk(x)]));
+  };
+  return walk(galaxies);
+}
+
 // The three known statuses are translated; anything else prints verbatim.
 export function statusText(t, status) {
   const k = `status.${status}`;

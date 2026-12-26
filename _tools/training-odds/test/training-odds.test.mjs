@@ -276,6 +276,45 @@ test('an invalid galaxy renders "unavailable" and the build exits 3 (owner alert
 // Daily check (AC-W6)
 // ---------------------------------------------------------------------------
 
+test('XP amounts: "1 000" with a no-break space where a comma marks decimals, "1,000" elsewhere; percentages never change', () => {
+  const spaced = ['es', 'de', 'fr', 'pt', 'tr'];
+  for (const fixture of [DEV_FIXTURE, UPCOMING_FIXTURE]) {
+    // The fixtures' experience rows stop at 600: make that one 12,600 so a row is covered too.
+    const big = writeDoc(JSON.parse(readFileSync(fixture, 'utf8').replace(/"amountText": *"600"/g, '"amountText": "12,600"')));
+    const b = build(big);
+    assert.equal(run(CHECK, ['--input', big, '--root', b.root]).code, 0);
+    const cells = (html, k) => [...html.matchAll(new RegExp(`data-k="${k}"[^>]*>([^<]*)<`, 'g'))].map((m) => m[1]);
+    const en = b.page('en');
+    assert.ok(cells(en, 'amount').includes('12,600') && cells(en, 'dupxp').includes('1,000'));
+    for (const loc of CONFIG.locales) {
+      const html = b.page(loc);
+      for (const k of ['amount', 'dupxp', 'udupxp']) {
+        const want = cells(en, k).map((s) => (spaced.includes(loc) ? s.replace('1,000', '1\u00a0000').replace('12,600', '12\u00a0600') : s));
+        assert.deepEqual(cells(html, k), want, `${loc} ${k}`);
+      }
+      for (const k of ['pct', 'was', 'from', 'to']) {
+        const pct = (h) => cells(h, k).filter((s) => /\d/.test(s));
+        assert.deepEqual(pct(html), pct(en), `${loc} ${k}`);
+      }
+      if (spaced.includes(loc)) assert.doesNotMatch(sections(html).map((s) => s.body).join(''), /\d,\d{3}/, loc);
+    }
+  }
+});
+
+test('check.mjs exits non-zero when a page uses another language\'s thousands separator', () => {
+  for (const [loc, from, to] of [['es', '1\u00a0000', '1,000'], ['es', '1\u00a0000', '1 000'], ['en', '1,000', '1\u00a0000']]) {
+    const b = build(DEV_FIXTURE);
+    const file = loc === 'en' ? join(b.root, CONFIG.pageFile) : join(b.root, loc, CONFIG.pageFile);
+    const html = readFileSync(file, 'utf8');
+    const tampered = html.replace(`data-k="dupxp">${from}<`, `data-k="dupxp">${to}<`);
+    assert.notEqual(tampered, html, 'tamper applied');
+    writeFileSync(file, tampered, 'utf8');
+    const r = run(CHECK, ['--input', DEV_FIXTURE, '--root', b.root]);
+    assert.equal(r.code, 1, `${loc} ${to}`);
+    assert.match(r.err, /duplicate-captain XP is/);
+  }
+});
+
 test('check.mjs exits 0 on a clean build', () => {
   const b = build(DEV_FIXTURE);
   const r = run(CHECK, ['--input', DEV_FIXTURE, '--root', b.root]);

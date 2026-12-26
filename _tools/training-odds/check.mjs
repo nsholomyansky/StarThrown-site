@@ -13,6 +13,8 @@
 // This file deliberately does NOT import build.mjs. It reads the page text and compares it with
 // the document's own strings (percent, amountText, levelCapText, ...), so a renderer bug that
 // prints the wrong field is caught here instead of being reproduced. publishedAt is never compared.
+// The one spelling that differs from the document is the thousands separator (config
+// thousandsSeparator): a page must use its own language's, so "1,000" on /es fails too.
 //
 // BL-558: a galaxy whose entry carries `upcoming` also has a pointer and an odds change block. Both
 // are compared value by value against the document: every changed outcome before -> after, the open
@@ -23,19 +25,21 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   SITE_ROOT, loadConfig, parseArgs, loadDocument, normalizeDocument, loadLocales,
-  pagePath, pageFile, statusText,
+  pagePath, pageFile, statusText, galaxiesIn,
 } from './lib.mjs';
 
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ' };
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: '\u00a0' };
+
+// Collapses whitespace but keeps a no-break space: the thousands separator on some pages.
+const collapse = s => s.replace(/[^\S\u00a0]+/g, ' ');
 
 function text(html) {
-  return html
+  return collapse(html
     .replace(/<[^>]*>/g, '')
     .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => {
       if (e[0] === '#') return String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
       return Object.prototype.hasOwnProperty.call(ENTITIES, e) ? ENTITIES[e] : m;
-    })
-    .replace(/\s+/g, ' ')
+    }))
     .trim();
 }
 
@@ -229,7 +233,7 @@ function compareNotice(g, pg, t, p, eq) {
   eq(at('notice time'), n.when, iso);
   if (!n.whenText) p(`${g.id} notice time has no visible text`);
   // text() collapses the page's whitespace; lib.mjs only trims the reason, so collapse it here too.
-  eq(at('notice reason'), n.reason, !sched && u.reason !== undefined ? u.reason.replace(/\s+/g, ' ') : null);
+  eq(at('notice reason'), n.reason, !sched && u.reason !== undefined ? collapse(u.reason) : null);
 
   // What changes: every outcome that is not unchanged, and every Level Cap that moved, before -> after.
   const listed = [...u.experience, ...u.captains].filter(r => r.status !== 'unchanged' || r.levelCapChanged);
@@ -307,7 +311,7 @@ async function main() {
   for (const { locale, t } of locales) {
     const r = await readPage(cfg, root, locale, Boolean(args.deployed));
     if (r.error) { problems.push(`${r.where}: ${r.error}`); continue; }
-    problems.push(...compare(r.where, parsePage(r.html), galaxies, t, locale));
+    problems.push(...compare(r.where, parsePage(r.html), galaxiesIn(cfg, locale, galaxies), t, locale));
   }
 
   console.log(`document: ${source}`);

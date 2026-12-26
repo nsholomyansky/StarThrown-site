@@ -27,7 +27,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   SITE_ROOT, loadConfig, parseArgs, loadDocument, normalizeDocument, loadLocales,
-  pagePath, pageFile, termsPath, statusText, fmt, esc, plural, changedRows,
+  pagePath, pageFile, termsPath, statusText, galaxiesIn, fmt, esc, plural, changedRows,
 } from './lib.mjs';
 
 const CSS = `
@@ -814,7 +814,7 @@ async function main() {
   if (!Number.isSafeInteger(nowMs)) throw new Error('--now must be Unix milliseconds');
   // The Action's daily check compares against exactly the document this run built from.
   if (args['save-document']) writeFileSync(resolve(String(args['save-document'])), JSON.stringify(doc), 'utf8');
-  const pages = locales.map(l => ({ file: pageFile(root, cfg, l.locale), html: renderPage(cfg, l, locales, galaxies, nowMs) }));
+  const pages = locales.map(l => ({ file: pageFile(root, cfg, l.locale), html: renderPage(cfg, l, locales, galaxiesIn(cfg, l.locale, galaxies), nowMs) }));
 
   let changed = 0;
   for (const p of pages) {
