@@ -7,8 +7,8 @@
   "siteUrl": "https://starthrown.com",
   "pageFile": "training-odds.html",
   "defaultLocale": "en",
-  "locales": ["en", "es", "ja", "ko", "de", "fr", "tr"],
-  "termsLocales": ["es", "de", "fr"],
+  "locales": ["en", "es", "ja", "ko", "de", "fr", "pt", "tr"],
+  "termsLocales": ["es", "de", "fr", "pt"],
   "localeNames": {
     "en": "English",
     "es": "Español",
@@ -16,6 +16,7 @@
     "ko": "한국어",
     "de": "Deutsch",
     "fr": "Français",
+    "pt": "Português",
     "tr": "Türkçe"
   }
 }

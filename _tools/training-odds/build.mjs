@@ -783,7 +783,7 @@ ${galaxies.map(g => renderGalaxy(g, t, f)).join('\n\n')}
   <footer>
     <p class="studio-credit">${fmt(t['footer.creditHtml'], { studio })}</p>
     <nav class="footer-links" aria-label="${esc(t['footer.label'])}">
-      <a href="/privacy" class="studio-link">${esc(t['footer.privacy'])}</a>
+      <a href="${termsPath(cfg, locale).replace('terms', 'privacy')}" class="studio-link">${esc(t['footer.privacy'])}</a>
       <a href="${termsPath(cfg, locale)}" class="studio-link">${esc(t['footer.terms'])}</a>
       <a href="https://discord.gg/vVs73yb7wU" target="_blank" rel="noopener" class="studio-link">${esc(t['footer.discord'])}</a>
       <a href="https://www.instagram.com/starthrowngame/" target="_blank" rel="noopener" class="studio-link">Instagram</a>
