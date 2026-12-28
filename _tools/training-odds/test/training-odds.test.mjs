@@ -222,7 +222,7 @@ test('output is deterministic: same document, reordered keys or a new publishedA
 // Locales
 // ---------------------------------------------------------------------------
 
-test('all 7 locale files exist and share one key set with matching placeholders and tags', () => {
+test('all locale files exist and share one key set with matching placeholders and tags', () => {
   const dir = join(TOOL, 'i18n');
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')).sort();
   assert.deepEqual(files, [...CONFIG.locales].sort());
@@ -277,7 +277,7 @@ test('an invalid galaxy renders "unavailable" and the build exits 3 (owner alert
 // ---------------------------------------------------------------------------
 
 test('XP amounts: "1 000" with a no-break space where a comma marks decimals, "1,000" elsewhere; percentages never change', () => {
-  const spaced = ['es', 'de', 'fr', 'pt', 'tr'];
+  const spaced = ['es', 'de', 'fr', 'pt', 'tr', 'pl', 'nb'];
   for (const fixture of [DEV_FIXTURE, UPCOMING_FIXTURE]) {
     // The fixtures' experience rows stop at 600: make that one 12,600 so a row is covered too.
     const big = writeDoc(JSON.parse(readFileSync(fixture, 'utf8').replace(/"amountText": *"600"/g, '"amountText": "12,600"')));
