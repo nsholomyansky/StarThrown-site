@@ -7,9 +7,9 @@
   "siteUrl": "https://starthrown.com",
   "pageFile": "training-odds.html",
   "defaultLocale": "en",
-  "locales": ["en", "es", "ja", "ko", "de", "fr", "pt", "tr", "pl", "nb", "th"],
-  "termsLocales": ["es", "de", "fr", "pt", "pl", "nb", "th"],
-  "thousandsSeparator": { "es": "\u00a0", "de": "\u00a0", "fr": "\u00a0", "pt": "\u00a0", "tr": "\u00a0", "pl": "\u00a0", "nb": "\u00a0" },
+  "locales": ["en", "es", "ja", "ko", "de", "fr", "pt", "tr", "pl", "nb", "th", "it"],
+  "termsLocales": ["es", "de", "fr", "pt", "pl", "nb", "th", "it"],
+  "thousandsSeparator": { "es": "\u00a0", "de": "\u00a0", "fr": "\u00a0", "pt": "\u00a0", "tr": "\u00a0", "pl": "\u00a0", "nb": "\u00a0", "it": "\u00a0" },
   "localeNames": {
     "en": "English",
     "es": "Español",
@@ -21,6 +21,7 @@
     "tr": "Türkçe",
     "pl": "Polski",
     "nb": "Norsk",
-    "th": "ไทย"
+    "th": "ไทย",
+    "it": "Italiano"
   }
 }

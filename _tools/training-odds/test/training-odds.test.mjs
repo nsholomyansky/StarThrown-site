@@ -277,7 +277,7 @@ test('an invalid galaxy renders "unavailable" and the build exits 3 (owner alert
 // ---------------------------------------------------------------------------
 
 test('XP amounts: "1 000" with a no-break space where a comma marks decimals, "1,000" elsewhere; percentages never change', () => {
-  const spaced = ['es', 'de', 'fr', 'pt', 'tr', 'pl', 'nb'];
+  const spaced = ['es', 'de', 'fr', 'pt', 'tr', 'pl', 'nb', 'it'];
   for (const fixture of [DEV_FIXTURE, UPCOMING_FIXTURE]) {
     // The fixtures' experience rows stop at 600: make that one 12,600 so a row is covered too.
     const big = writeDoc(JSON.parse(readFileSync(fixture, 'utf8').replace(/"amountText": *"600"/g, '"amountText": "12,600"')));

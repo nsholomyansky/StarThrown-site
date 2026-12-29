@@ -37,7 +37,7 @@ run fails.
   hash, so the URL can be shared. The language links keep the selected galaxy.
 - Every figure is printed exactly as the document has it (`percent`, `amountText`, `levelCapText`,
   `duplicateXpAmountText`). The generator never does arithmetic on odds. `publishedAt` is never shown.
-  One exception, in spelling only: Spanish, German, French, Portuguese, Turkish, Polish and Norwegian write "1,000" as
+  One exception, in spelling only: Spanish, German, French, Portuguese, Turkish, Polish, Norwegian and Italian write "1,000" as
   "1 000" with a no-break space (`thousandsSeparator` in `config.json`), because a comma marks
   decimals there. Percentages keep the document's dot (Compliance, 2026-12-26).
 - A galaxy the document marks `valid: false` shows "Odds temporarily unavailable", and the run fails.
