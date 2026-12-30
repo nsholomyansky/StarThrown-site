@@ -209,6 +209,16 @@
       white-space: nowrap;
     }
 
+    .guide-body p a, .guide-body li a { color: var(--accent); }
+
+    /* Tables with long headings: let them wrap so every column shows */
+    .table-fit thead th { white-space: normal; letter-spacing: 0.08em; vertical-align: bottom; }
+    @media (max-width: 480px) {
+      .table-fit table { font-size: 0.78rem; }
+      .table-fit thead th { font-size: 0.55rem; letter-spacing: 0; padding: 0.5rem 0.3rem; }
+      .table-fit tbody td { padding: 0.5rem 0.3rem; }
+    }
+
     tbody tr {
       border-top: 1px solid rgba(255, 255, 255, 0.05);
       transition: background 0.15s;
@@ -428,38 +438,55 @@
         <section class="guide-section">
         <!-- ── The Three Stats ── -->
         <h2>What the Three Stats Do</h2>
-        <p><strong>Attack</strong> increases the damage every non-EMP ship in your fleet deals in battle. EMP ships disable enemies instead, so Attack does not boost them. More attack means more enemy ships destroyed per tier.</p>
-        <p><strong>Dodge</strong> reduces the damage that gets past your fleet's own shields. A high-dodge fleet is harder to hurt. See <a href="/guides/combat-101">Combat 101</a> for how dodge fits into the damage calculation.</p>
-        <p><strong>Speed</strong> determines what order your ships fire in. Ships act in speed tiers — higher speed means your ships fire in an earlier tier, before slower enemies get a chance to shoot back. A captain with high speed can push your fleet into an earlier tier, letting you land hits before taking damage.</p>
+        <p><strong>Attack</strong> makes your ships hit harder. Each attack point adds 10% to the attack of the ships in the captain's fleet. Nocteris has no attack, so its EMP, which disables ships, gets the 10% instead. Ships that can't attack, such as Aegeron, get nothing from attack points and never fire.</p>
+        <p><strong>Dodge</strong> cuts the damage that gets past your fleet's shields. Each dodge point cuts it by 1.5%. See <a href="/guides/combat-101">Combat 101</a> for how dodge fits into the damage calculation.</p>
+        <p><strong>Speed</strong> decides how early your ships fire. Each speed point adds 0.5 speed to every ship in the fleet. Faster ships fire first, before slower enemies get a chance to shoot back.</p>
+        <div class="table-wrap table-fit">
+          <table>
+            <thead>
+              <tr><th>1 point in</th><th>What it gives</th><th>Example: 10 points</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Attack (Atk)</td><td>+10% attack (EMP for Nocteris)</td><td>Twice the attack</td></tr>
+              <tr><td>Dodge (Dog)</td><td>1.5% less damage taken</td><td>15% less damage taken</td></tr>
+              <tr><td>Speed (Spd)</td><td>+0.5 speed</td><td>+5 speed</td></tr>
+            </tbody>
+          </table>
+        </div>
         </section>
 
         <section class="guide-section">
         <!-- ── How Captains Gain Experience ── -->
         <h2>How Captains Gain Experience</h2>
-        <p>After every battle, each participating captain earns XP. Winning earns more XP than losing. XP accumulates in the captain's record.</p>
-        <p>When a captain has enough XP relative to their current level, they earn <strong>available stat points</strong> — points you can spend to increase Attack, Dodge, or Speed. Spending a stat point also raises the captain's level. Each level brings your captain one step closer to their maximum potential.</p>
+        <p>After every battle, each captain whose fleet fought earns experience: 500 for a win and 150 for a loss. A fleet that retreats counts as a loss.</p>
+        <p>Every 1,000 experience gives a captain <strong>1 point</strong>, which you can spend on Attack, Speed, or Dodge. Each point you spend raises the captain's level by 1, until they reach their highest level.</p>
         </section>
 
         <section class="guide-section">
         <!-- ── Assigning a Captain ── -->
         <h2>Assigning a Captain to a Fleet</h2>
-        <p>Captain assignments are managed from the <strong>Command Fleet</strong> tab, not from the Captains tab.</p>
+        <p>You can do this on two screens.</p>
+        <p><strong>On the Fleets screen:</strong></p>
         <ol>
-          <li>Open the <strong>Command</strong> panel and tap the <strong>Fleet</strong> tab.</li>
-          <li>Find the fleet you want to assign a captain to.</li>
-          <li>In Fleet Setup, tap the button in the Captain row under that fleet (it shows the current captain's name, or None). You can change a fleet's captain while that fleet is at your Base and not recovering from a battle.</li>
-          <li>A panel opens showing your available captains. Select one and confirm.</li>
+          <li>In Fleet Setup, find the fleet and tap the button in its Captain row. It shows the current captain's name, or <strong>Assign Captain</strong> if there is none.</li>
+          <li>A list of your captains opens, with each captain's picture, attack, speed and dodge, and the fleet they lead now. Tap a captain, or <strong>None</strong>, then tap <strong>Save</strong>.</li>
         </ol>
+        <p><strong>On the Captains screen:</strong></p>
+        <ol>
+          <li>In <strong>Your Captains</strong>, tap <strong>Assign Captain</strong> on a captain who has no fleet, or tap their fleet's name to move them.</li>
+          <li>Choose Base or a fleet, then tap <strong>Save</strong>.</li>
+        </ol>
+        <p>A lock means the captain's fleet is away or recovering from a battle, so they can't be moved yet.</p>
         <p>One captain can only be assigned to one fleet at a time. If you reassign a captain to a different fleet, they leave their current fleet and move to the new one. The fleet they left will have no captain until you assign another.</p>
         </section>
 
         <section class="guide-section">
         <!-- ── Growing Your Roster ── -->
         <h2>Growing Your Captain Roster</h2>
-        <p>The <strong>Captains</strong> tab is where you manage XP and spend stat points.</p>
+        <p>The <strong>Captains</strong> screen is where you train captains, give them experience, and spend their points.</p>
 
         <h3>Spending Training Credits</h3>
-        <p>Tap <strong>Train</strong> to spend one Training Credit. Each training roll has a chance to either unlock a new captain or add XP to your available XP pool.</p>
+        <p>You get two free Training Credits every day. Tap <strong>Train</strong> to spend one. Each training roll has a chance to either unlock a new captain or add XP to your available XP pool.</p>
         <ul>
           <li>If you unlock a captain you do not already have, they are added to your roster immediately.</li>
           <li>If you roll a captain you already own, the XP goes directly to that captain instead.</li>
@@ -469,22 +496,23 @@
         <h3>Assigning XP to a Captain</h3>
         <p>When a training roll gives XP instead of a captain, that XP goes into a shared pool first. You decide which captain gets it.</p>
         <ol>
-          <li>In the <strong>Captains</strong> tab, go to the <strong>Assign XP</strong> section.</li>
-          <li>Select a captain from the dropdown.</li>
-          <li>Enter the amount of XP you want to move to that captain.</li>
+          <li>On the <strong>Captains</strong> screen, go to the <strong>Assign XP</strong> section. <strong>Available Exp.</strong> shows how much you have to give.</li>
+          <li>Choose a captain.</li>
+          <li>Type how much experience to give them. <strong>New total</strong> shows how much they will have.</li>
           <li>Tap <strong>Assign</strong>.</li>
         </ol>
+        <p>A captain only takes what they need to reach their highest level, and the rest stays in your pool. Experience you have assigned can't be taken back.</p>
         <p>You cannot assign more XP than your available pool holds.</p>
 
         <h3>Spending Stat Points</h3>
         <p>Once a captain has enough XP to earn stat points, you can spend them.</p>
         <ol>
-          <li>In the <strong>Captains</strong> tab, go to the <strong>Assign Points</strong> section.</li>
-          <li>Select the captain from the dropdown.</li>
-          <li>Choose the stat you want to improve: <strong>ATK</strong> (Attack), <strong>SPD</strong> (Speed), or <strong>DOG</strong> (Dodge).</li>
-          <li>Enter the number of points to spend and tap <strong>Assign</strong>.</li>
+          <li>On the <strong>Captains</strong> screen, go to the <strong>Assign Points</strong> section.</li>
+          <li>Choose a captain.</li>
+          <li>Choose a skill: <strong>Atk</strong> (attack), <strong>Spd</strong> (speed), or <strong>Dog</strong> (dodge).</li>
+          <li>Type how many points to spend, then tap <strong>Assign</strong>.</li>
         </ol>
-        <p>Each point you spend raises that stat by one and increases the captain's level by one. Raising stats also contributes to your Stardom's overall value.</p>
+        <p>Each point you spend raises that skill by one and the captain's level by one. It also adds 20,000 to your Stardom's value and score.</p>
         </section>
 
         <section class="guide-section">
@@ -505,7 +533,7 @@
         <h2>Things Worth Knowing</h2>
         <ul>
           <li><strong>Captains earn XP whether your fleet wins or loses.</strong> Wins give more XP, but every battle counts. A captain on an active fleet grows faster than one sitting idle.</li>
-          <li><strong>The Train button has no undo.</strong> Training Credits are consumed the moment you tap. There is no "are you sure?" prompt.</li>
+          <li><strong>The Train button has no undo.</strong> Training Credits are consumed the moment you tap. There is no "are you sure?" prompt. (Players on EU, EEA or UK stores see a one-time <strong>Agree</strong> pop-up before their first training.)</li>
           <li><strong>If you roll a captain you already own</strong>, the XP from the roll goes straight to that captain instead of your shared XP pool.</li>
           <li><strong>A captain leads one fleet at a time.</strong> Assigning a captain to a different fleet takes them off their current one. A fleet's own captain button works only while that fleet is at your Base and not recovering from a battle, so plan assignments before sending a fleet out.</li>
           <li><strong>Stat points cannot be moved between captains.</strong> Once spent, points are permanent on that captain. Choose your captain before you invest heavily in them.</li>

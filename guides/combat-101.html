@@ -233,6 +233,16 @@
       white-space: nowrap;
     }
 
+    .guide-body p a, .guide-body li a { color: var(--accent); }
+
+    /* Tables with long headings: let them wrap so every column shows */
+    .table-fit thead th { white-space: normal; letter-spacing: 0.08em; vertical-align: bottom; }
+    @media (max-width: 480px) {
+      .table-fit table { font-size: 0.78rem; }
+      .table-fit thead th { font-size: 0.55rem; letter-spacing: 0; padding: 0.5rem 0.3rem; }
+      .table-fit tbody td { padding: 0.5rem 0.3rem; }
+    }
+
     tbody tr {
       border-top: 1px solid rgba(255, 255, 255, 0.05);
       transition: background 0.15s;
@@ -505,8 +515,8 @@
           </table>
         </div>
         <p>So a much bigger target pays 2.5 times the bonus score of an even fight. A target worth about 75% of your value or less pays no bonus score: you get only the captured asteroids' value.</p>
-        <p><strong>Defending a base.</strong> Defenders earn score for each asteroid they keep, win or lose, but only if the attacking fleets were worth at least half of the defending fleets at the start of the battle. "Kept" is not every asteroid you own. The attack puts some asteroids at risk (worked out like a capture, from the attacking fleets' starting value, and never more than 25% of your asteroids). Kept = at risk minus taken, so an attack that stays strong can take them all and leave nothing to pay for.</p>
-        <p>Each defending fleet earns: asteroids kept × (200 × its size multiplier + 200) × its share of all defending fleets' starting value. That includes allies' fleets stationed there and fleets that retreat. Here the size multiplier compares the attackers' average Stardom value with the defender's own, so defenders hit by a much bigger attacker earn more.</p>
+        <p><strong>Defending a base.</strong> Defenders earn score for each asteroid they keep, win or lose. "Kept" is not every asteroid you own. The attack puts some asteroids at risk: one for every 200 value of ships the attacking fleets arrived with, and never more than 25% of your asteroids. Kept = at risk minus taken, so an attack that stays strong can take them all and leave nothing to pay for.</p>
+        <p>Each defending fleet earns: asteroids kept × (200 × its size multiplier + 200) × its share of all defending fleets' starting value. That includes allies' fleets stationed there and fleets that retreat. Together, the defenders can score at most what the attacking fleets were worth when they arrived. Here the size multiplier compares the attackers' average Stardom value with the defender's own, so defenders hit by a much bigger attacker earn more.</p>
         <p><strong>Outposts.</strong> Each player's score change from one outpost fight is capped at +75,000. The cap is applied after your ship losses, so a big win can still land at the full +75,000. The change can be negative.</p>
         <ul>
           <li><strong>AI outpost:</strong> you earn score only if your side wins and your fleet does not retreat. The prize is 20% of the AI fleet's starting value, shared by the fleet value each player sent. Each player's share is capped at 14% of the AI fleet's value, so a single attacker gets at most 70% of the prize, and the rest is paid to nobody. A level bonus (10,000 at Level 1 up to 30,000 at Level 5) is added on top and shared the same way.</li>
@@ -518,19 +528,55 @@
         <p>Asteroids and ships have a value and that will impact the value gained or lost in a battle. All ship losses decrease your Stardom's value. Asteroids gained or lost increase or decrease your Stardom's value.</p>
 
         <h3>Salvage</h3>
-        <p>When ships are destroyed, both sides recover some of their cost as resources. Defending your own base recovers more than fighting away from home. In base attacks, the defending player can also recover a share of the attacking ships they destroy — so a well-defended base is profitable even in defeat.</p>
+        <p><strong>Salvage is not automatic — you have to research it first.</strong> Until you research <strong>Salvage Level 1</strong> (a Resource Management technology), you recover nothing from ship losses: 0%, win or lose.</p>
+        <p>Salvage Level 1 has no prerequisite technology, so you can research it right away if you have the resources for it. Higher levels give more:</p>
+        <div class="table-wrap table-fit">
+          <table>
+            <thead>
+              <tr><th>Salvage level</th><th>Your losses at your own base</th><th>Your losses away from home</th><th>Attackers' losses at your base</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Level 1</td><td>33%</td><td>15%</td><td>0%</td></tr>
+              <tr><td>Level 2</td><td>35%</td><td>20%</td><td>10%</td></tr>
+              <tr><td>Level 3</td><td>40%</td><td>25%</td><td>15%</td></tr>
+              <tr><td>Level 4</td><td>40%</td><td>30%</td><td>25%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Each number is the share of the resources spent on those ships. The last column goes to the player whose base was attacked, not to allies who helped defend it.</p>
 
         <h3>Captain XP</h3>
-        <p>If your fleet has a Captain assigned, they gain experience from every battle — more for a win, less for a loss. Captains improve attack, dodge, and speed, so keeping them in action is worth it.</p>
+        <p>If your fleet has a Captain assigned, they gain experience from every battle: 500 for a win and 150 for a loss. A fleet that retreats counts as a loss. Captains improve attack, dodge, and speed, so keeping them in action is worth it. The <a href="/guides/command-captains-guide">Command Captains Guide</a> shows what each point gives.</p>
 
         <h3>Asteroids (Base Attacks Only)</h3>
-        <p>When you attack another player's base, surviving attackers can capture some of the defender's asteroids regardless of who won the battle. Even a losing attack can strip asteroids from a base if you still have ships fighting when the battle ends. A fleet that retreats captures none. Asteroids provide ongoing resource income, so this is one of the most strategically important outcomes in the game.</p>
+        <p>When you attack another player's base, your surviving ships can carry off some of the defender's asteroids, even if you lost the battle.</p>
+        <ul>
+          <li>Each fleet carries one asteroid for every 200 value of ships it still has fighting at the end.</li>
+          <li>Together, the attackers can take at most 25% of the target's asteroids in one battle.</li>
+          <li>If the attackers lost, each fleet takes fewer the more ship value it lost.</li>
+          <li>A fleet that retreats captures none.</li>
+        </ul>
+        <p>Asteroids provide ongoing resource income, so this is one of the most strategically important outcomes in the game.</p>
         </section>
 
         <section class="guide-section">
         <!-- ── Recovering After a Fight ── -->
         <h2>Recovering After a Fight</h2>
-        <p>Attackers always return home after a battle. Once home, your fleet needs a recovery period before it can move again. Winning means a short wait. Losing means a longer wait. Retreating means the longest wait of all.</p>
+        <p>Attackers always return home after a battle. Once home, your fleet needs a recovery period before it can move again. How long depends on what you fought and how it went:</p>
+        <div class="table-wrap table-fit">
+          <table>
+            <thead>
+              <tr><th>What you fought</th><th>Win</th><th>Loss</th><th>Retreat</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A player's base or fleet</td><td>10 minutes</td><td>30 minutes to 3 hours</td><td>3 hours</td></tr>
+              <tr><td>An alliance-held outpost</td><td>2 minutes</td><td>10 minutes</td><td>3 hours</td></tr>
+              <tr><td>An AI-owned outpost</td><td>1 minute</td><td>5 minutes</td><td>3 hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>When you lose to a player, the wait grows with the ship value you lost: a narrow loss costs about 30 minutes, and a loss that almost made you retreat costs close to 3 hours. A fleet you send to help defend another player follows the same row.</p>
+        <p>AI-owned outposts have the shortest waits by design, so your fleet can get back into the fight quickly. These times are game settings and can change.</p>
         <p>Your home defense fleet — the fleet that stays at your base — never gets a recovery lock. It is always available to defend.</p>
         </section>
 
@@ -591,7 +637,7 @@
         <p><strong>Coordinate base attacks with alliance members.</strong> Time your fleets to land together. The battle happens when the first fleet sent arrives, and any fleet that lands up to 15 seconds before that joins it. A fleet that lands after that moment starts a new battle. Team up to take on a stronger opponent. Attack multiple players at once to overwhelm the alliance's defenses. Or send multiple attack waves at players.</p>
         <p><strong>Take the underdog bonus seriously.</strong> In a base attack, a target Stardom 26% or more bigger than yours pays a ×5 multiplier per captured asteroid, 2.5 times an even fight. A target worth about 75% of your value or less pays no bonus, only the captured asteroids' own value.</p>
         <p><strong>Use EMP ships carefully.</strong> They are powerful against ships, but useless against outpost shields. Always check whether you are facing a shielded outpost before committing an EMP-heavy fleet.</p>
-        <p><strong>Watch your recovery timers.</strong> A fleet that retreated cannot move for a long time. Avoid throwing fleets recklessly at targets you cannot reasonably defeat — a retreated fleet is a fleet your alliance cannot use when it matters.</p>
+        <p><strong>Watch your recovery timers.</strong> A fleet that retreated cannot move for about 3 hours, and a fleet that lost badly to a player waits almost as long. Avoid throwing fleets recklessly at targets you cannot reasonably defeat — a retreated fleet is a fleet your alliance cannot use when it matters.</p>
         </section>
       </article>
 
